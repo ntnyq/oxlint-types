@@ -68,6 +68,7 @@ export const TYPESCRIPT_RULE_NAMES = [
   'no-unsafe-argument',
   'no-unsafe-assignment',
   'no-unsafe-call',
+  'no-unsafe-class-instance-assignment',
   'no-unsafe-declaration-merging',
   'no-unsafe-enum-assignment',
   'no-unsafe-enum-comparison',
@@ -303,6 +304,7 @@ export interface TypescriptRuleOptionsByName {
   'typescript/no-unsafe-argument': never
   'typescript/no-unsafe-assignment': never
   'typescript/no-unsafe-call': never
+  'typescript/no-unsafe-class-instance-assignment': unknown
   'typescript/no-unsafe-declaration-merging': never
   'typescript/no-unsafe-enum-assignment': unknown
   'typescript/no-unsafe-enum-comparison': never

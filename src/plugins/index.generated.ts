@@ -144,6 +144,7 @@ export const BUILTIN_RULE_NAMES = [
   '@typescript-eslint/no-unsafe-argument',
   '@typescript-eslint/no-unsafe-assignment',
   '@typescript-eslint/no-unsafe-call',
+  '@typescript-eslint/no-unsafe-class-instance-assignment',
   '@typescript-eslint/no-unsafe-declaration-merging',
   '@typescript-eslint/no-unsafe-enum-assignment',
   '@typescript-eslint/no-unsafe-enum-comparison',
@@ -941,6 +942,7 @@ export const BUILTIN_RULE_NAMES = [
   'typescript/no-unsafe-argument',
   'typescript/no-unsafe-assignment',
   'typescript/no-unsafe-call',
+  'typescript/no-unsafe-class-instance-assignment',
   'typescript/no-unsafe-declaration-merging',
   'typescript/no-unsafe-enum-assignment',
   'typescript/no-unsafe-enum-comparison',
@@ -2033,6 +2035,7 @@ export interface BuiltinRuleOptionsByName
   '@typescript-eslint/no-unsafe-argument': never
   '@typescript-eslint/no-unsafe-assignment': never
   '@typescript-eslint/no-unsafe-call': never
+  '@typescript-eslint/no-unsafe-class-instance-assignment': unknown
   '@typescript-eslint/no-unsafe-declaration-merging': never
   '@typescript-eslint/no-unsafe-enum-assignment': unknown
   '@typescript-eslint/no-unsafe-enum-comparison': never
