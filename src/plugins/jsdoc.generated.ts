@@ -8,8 +8,11 @@ export const JSDOC_RULE_NAMES = [
   'check-tag-names',
   'empty-tags',
   'implements-on-classes',
+  'no-bad-blocks',
   'no-blank-blocks',
   'no-defaults',
+  'require-asterisk-prefix',
+  'require-hyphen-before-param-description',
   'require-param',
   'require-param-description',
   'require-param-name',
@@ -21,6 +24,7 @@ export const JSDOC_RULE_NAMES = [
   'require-returns',
   'require-returns-description',
   'require-returns-type',
+  'require-template-description',
   'require-throws-description',
   'require-throws-type',
   'require-yields',
@@ -42,10 +46,13 @@ export interface JsdocRuleOptionsByName {
     tags?: readonly string[]
   }
   'jsdoc/implements-on-classes': never
+  'jsdoc/no-bad-blocks': unknown
   'jsdoc/no-blank-blocks': unknown
   'jsdoc/no-defaults': {
     noOptionalParamNames?: boolean
   }
+  'jsdoc/require-asterisk-prefix': unknown
+  'jsdoc/require-hyphen-before-param-description': unknown
   'jsdoc/require-param': {
     exemptedBy?: readonly string[]
     checkConstructors?: boolean
@@ -72,6 +79,7 @@ export interface JsdocRuleOptionsByName {
   }
   'jsdoc/require-returns-description': never
   'jsdoc/require-returns-type': never
+  'jsdoc/require-template-description': unknown
   'jsdoc/require-throws-description': unknown
   'jsdoc/require-throws-type': unknown
   'jsdoc/require-yields': {

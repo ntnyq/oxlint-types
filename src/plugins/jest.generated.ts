@@ -32,6 +32,12 @@ export const JEST_RULE_NAMES = [
   'no-unneeded-async-expect-function',
   'no-untyped-mock-factory',
   'padding-around-after-all-blocks',
+  'padding-around-after-each-blocks',
+  'padding-around-all',
+  'padding-around-before-all-blocks',
+  'padding-around-before-each-blocks',
+  'padding-around-describe-blocks',
+  'padding-around-expect-groups',
   'padding-around-test-blocks',
   'prefer-called-with',
   'prefer-comparison-matcher',
@@ -101,6 +107,12 @@ export interface JestRuleOptionsByName {
   'jest/no-unneeded-async-expect-function': never
   'jest/no-untyped-mock-factory': never
   'jest/padding-around-after-all-blocks': never
+  'jest/padding-around-after-each-blocks': unknown
+  'jest/padding-around-all': unknown
+  'jest/padding-around-before-all-blocks': unknown
+  'jest/padding-around-before-each-blocks': unknown
+  'jest/padding-around-describe-blocks': unknown
+  'jest/padding-around-expect-groups': unknown
   'jest/padding-around-test-blocks': never
   'jest/prefer-called-with': never
   'jest/prefer-comparison-matcher': never

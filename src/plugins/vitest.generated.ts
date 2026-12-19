@@ -33,6 +33,12 @@ export const VITEST_RULE_NAMES = [
   'no-test-return-statement',
   'no-unneeded-async-expect-function',
   'padding-around-after-all-blocks',
+  'padding-around-after-each-blocks',
+  'padding-around-all',
+  'padding-around-before-all-blocks',
+  'padding-around-before-each-blocks',
+  'padding-around-describe-blocks',
+  'padding-around-expect-groups',
   'padding-around-test-blocks',
   'prefer-called-exactly-once-with',
   'prefer-called-once',
@@ -121,6 +127,12 @@ export interface VitestRuleOptionsByName {
   'vitest/no-test-return-statement': never
   'vitest/no-unneeded-async-expect-function': never
   'vitest/padding-around-after-all-blocks': unknown
+  'vitest/padding-around-after-each-blocks': unknown
+  'vitest/padding-around-all': unknown
+  'vitest/padding-around-before-all-blocks': unknown
+  'vitest/padding-around-before-each-blocks': unknown
+  'vitest/padding-around-describe-blocks': unknown
+  'vitest/padding-around-expect-groups': unknown
   'vitest/padding-around-test-blocks': unknown
   'vitest/prefer-called-exactly-once-with': never
   'vitest/prefer-called-once': never
