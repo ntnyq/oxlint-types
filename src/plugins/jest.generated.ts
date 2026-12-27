@@ -79,33 +79,29 @@ export interface JestRuleOptionsByName {
   'jest/max-expects': unknown
   'jest/max-nested-describe': unknown
   'jest/no-alias-methods': never
-  'jest/no-commented-out-tests': never
+  'jest/no-commented-out-tests': unknown
   'jest/no-conditional-expect': never
-  'jest/no-conditional-in-test': never
+  'jest/no-conditional-in-test': unknown
   'jest/no-confusing-set-timeout': never
-  'jest/no-deprecated-functions': {
-    jest?: {
-      version?: string
-    }
-  }
-  'jest/no-disabled-tests': never
+  'jest/no-deprecated-functions': unknown
+  'jest/no-disabled-tests': unknown
   'jest/no-done-callback': never
-  'jest/no-duplicate-hooks': never
+  'jest/no-duplicate-hooks': unknown
   'jest/no-export': never
   'jest/no-focused-tests': never
   'jest/no-hooks': unknown
   'jest/no-identical-title': never
-  'jest/no-interpolation-in-snapshots': never
-  'jest/no-jasmine-globals': never
+  'jest/no-interpolation-in-snapshots': unknown
+  'jest/no-jasmine-globals': unknown
   'jest/no-large-snapshots': unknown
   'jest/no-mocks-import': never
   'jest/no-restricted-jest-methods': unknown
   'jest/no-restricted-matchers': unknown
   'jest/no-standalone-expect': unknown
-  'jest/no-test-prefixes': never
-  'jest/no-test-return-statement': never
-  'jest/no-unneeded-async-expect-function': never
-  'jest/no-untyped-mock-factory': never
+  'jest/no-test-prefixes': unknown
+  'jest/no-test-return-statement': unknown
+  'jest/no-unneeded-async-expect-function': unknown
+  'jest/no-untyped-mock-factory': unknown
   'jest/padding-around-after-all-blocks': never
   'jest/padding-around-after-each-blocks': unknown
   'jest/padding-around-all': unknown
@@ -113,7 +109,7 @@ export interface JestRuleOptionsByName {
   'jest/padding-around-before-each-blocks': unknown
   'jest/padding-around-describe-blocks': unknown
   'jest/padding-around-expect-groups': unknown
-  'jest/padding-around-test-blocks': never
+  'jest/padding-around-test-blocks': unknown
   'jest/prefer-called-with': never
   'jest/prefer-comparison-matcher': never
   'jest/prefer-each': never
@@ -123,19 +119,10 @@ export interface JestRuleOptionsByName {
   }
   'jest/prefer-equality-matcher': never
   'jest/prefer-expect-assertions': unknown
-  'jest/prefer-expect-resolves': never
+  'jest/prefer-expect-resolves': unknown
   'jest/prefer-hooks-in-order': never
   'jest/prefer-hooks-on-top': never
-  'jest/prefer-importing-jest-globals': {
-    types?: readonly (
-      | 'hook'
-      | 'describe'
-      | 'test'
-      | 'expect'
-      | 'jest'
-      | 'unknown'
-    )[]
-  }
+  'jest/prefer-importing-jest-globals': unknown
   'jest/prefer-jest-mocked': never
   'jest/prefer-lowercase-title': unknown
   'jest/prefer-mock-promise-shorthand': never
@@ -147,13 +134,13 @@ export interface JestRuleOptionsByName {
   'jest/prefer-to-contain': never
   'jest/prefer-to-have-been-called': never
   'jest/prefer-to-have-been-called-times': never
-  'jest/prefer-to-have-length': never
+  'jest/prefer-to-have-length': unknown
   'jest/prefer-todo': never
   'jest/require-hook': unknown
   'jest/require-to-throw-message': never
   'jest/require-top-level-describe': unknown
-  'jest/valid-describe-callback': never
+  'jest/valid-describe-callback': unknown
   'jest/valid-expect': unknown
-  'jest/valid-expect-in-promise': never
+  'jest/valid-expect-in-promise': unknown
   'jest/valid-title': unknown
 }

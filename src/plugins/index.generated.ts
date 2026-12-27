@@ -1322,7 +1322,7 @@ export interface BuiltinRuleOptionsByName
       requireReturnForObjectLiteral?: boolean
     },
   ]
-  'block-scoped-var': never
+  'block-scoped-var': unknown
   'capitalized-comments': readonly [
     'Always' | 'Never',
     {
@@ -1352,10 +1352,7 @@ export interface BuiltinRuleOptionsByName
     ignoreOverrideMethods?: boolean
     ignoreClassesWithImplements?: 'all' | 'public-fields'
   }
-  complexity: {
-    max?: number
-    variant?: 'classic' | 'modified'
-  }
+  complexity: unknown
   'constructor-super': never
   curly: readonly [
     'all' | 'multi' | 'multi-line' | 'multi-or-nest',
@@ -1386,19 +1383,8 @@ export interface BuiltinRuleOptionsByName
       generators?: 'always' | 'as-needed' | 'never'
     },
   ]
-  'func-style': readonly [
-    'expression' | 'declaration',
-    {
-      allowArrowFunctions?: boolean
-      allowTypeAnnotation?: boolean
-      overrides?: {
-        namedExports?: 'ignore' | 'expression' | 'declaration'
-      }
-    },
-  ]
-  'getter-return': {
-    allowImplicit?: boolean
-  }
+  'func-style': unknown
+  'getter-return': unknown
   'grouped-accessor-pairs': readonly [
     'anyOrder' | 'getBeforeSet' | 'setBeforeGet',
     {
@@ -1407,31 +1393,16 @@ export interface BuiltinRuleOptionsByName
   ]
   'guard-for-in': never
   'id-denylist': unknown
-  'id-length': {
-    exceptionPatterns?: readonly string[]
-    exceptions?: readonly string[]
-    max?: number
-    min?: number
-    checkGeneric?: boolean
-    properties?: 'Always' | 'Never'
-  }
+  'id-length': unknown
   'id-match': unknown
-  'init-declarations': readonly [
-    'always' | 'never',
-    {
-      ignoreForLoopInit?: boolean
-    },
-  ]
+  'init-declarations': unknown
   'logical-assignment-operators': readonly [
     'always' | 'never',
     {
       enforceForIfStatements?: boolean
     },
   ]
-  'max-classes-per-file': {
-    max?: number
-    ignoreExpressions?: boolean
-  }
+  'max-classes-per-file': unknown
   'max-depth': {
     max?: number
   }
@@ -1449,110 +1420,58 @@ export interface BuiltinRuleOptionsByName
   'max-nested-callbacks': {
     max?: number
   }
-  'max-params': {
-    max?: number
-    countThis?: 'always' | 'never' | 'except-void'
-    countVoidThis?: boolean
-  }
-  'max-statements': {
-    max?: number
-    ignoreTopLevelFunctions?: boolean
-  }
-  'new-cap': {
-    newIsCap?: boolean
-    capIsNew?: boolean
-    newIsCapExceptions?: readonly string[]
-    newIsCapExceptionPattern?: string
-    capIsNewExceptions?: readonly string[]
-    capIsNewExceptionPattern?: string
-    properties?: boolean
-  }
+  'max-params': unknown
+  'max-statements': unknown
+  'new-cap': unknown
   'no-alert': never
   'no-array-constructor': never
   'no-async-promise-executor': never
-  'no-await-in-loop': never
-  'no-bitwise': {
-    allow?: readonly string[]
-    int32Hint?: boolean
-  }
+  'no-await-in-loop': unknown
+  'no-bitwise': unknown
   'no-caller': never
   'no-case-declarations': never
-  'no-class-assign': never
-  'no-compare-neg-zero': never
+  'no-class-assign': unknown
+  'no-compare-neg-zero': unknown
   'no-cond-assign': 'except-parens' | 'always'
-  'no-console': {
-    allow?: readonly string[]
-  }
-  'no-const-assign': never
+  'no-console': unknown
+  'no-const-assign': unknown
   'no-constant-binary-expression': never
-  'no-constant-condition': {
-    checkLoops?: 'all' | 'allExceptWhileTrue' | 'none'
-  }
+  'no-constant-condition': unknown
   'no-constructor-return': never
-  'no-continue': never
+  'no-continue': unknown
   'no-control-regex': never
-  'no-debugger': never
+  'no-debugger': unknown
   'no-delete-var': never
   'no-div-regex': never
   'no-dupe-class-members': never
-  'no-dupe-else-if': never
+  'no-dupe-else-if': unknown
   'no-dupe-keys': never
   'no-duplicate-case': never
-  'no-duplicate-imports': {
-    includeExports?: boolean
-    allowSeparateTypeImports?: boolean
-  }
-  'no-else-return': {
-    allowElseIf?: boolean
-  }
+  'no-duplicate-imports': unknown
+  'no-else-return': unknown
   'no-empty': {
     allowEmptyCatch?: boolean
   }
   'no-empty-character-class': never
-  'no-empty-function': {
-    allow?: readonly (
-      | 'functions'
-      | 'arrowFunctions'
-      | 'generatorFunctions'
-      | 'methods'
-      | 'generatorMethods'
-      | 'getters'
-      | 'setters'
-      | 'constructors'
-      | 'asyncFunctions'
-      | 'asyncMethods'
-      | 'privateConstructors'
-      | 'protectedConstructors'
-      | 'decoratedFunctions'
-      | 'overrideMethods'
-    )[]
-  }
-  'no-empty-pattern': {
-    allowObjectPatternsAsParameters?: boolean
-  }
+  'no-empty-function': unknown
+  'no-empty-pattern': unknown
   'no-empty-static-block': never
-  'no-eq-null': never
+  'no-eq-null': unknown
   'no-eval': {
     allowIndirect?: boolean
   }
-  'no-ex-assign': never
-  'no-extend-native': {
-    exceptions?: readonly string[]
-  }
-  'no-extra-bind': never
-  'no-extra-boolean-cast': {
-    enforceForInnerExpressions?: boolean
-  }
-  'no-extra-label': never
+  'no-ex-assign': unknown
+  'no-extend-native': unknown
+  'no-extra-bind': unknown
+  'no-extra-boolean-cast': unknown
+  'no-extra-label': unknown
   'no-fallthrough': {
     commentPattern?: string
     allowEmptyCase?: boolean
     reportUnusedFallthroughComment?: boolean
   }
-  'no-func-assign': never
-  'no-global-assign': {
-    exceptions?: readonly string[]
-  }
+  'no-func-assign': unknown
+  'no-global-assign': unknown
   'no-implicit-coercion': {
     boolean?: boolean
     number?: boolean
@@ -1562,7 +1481,7 @@ export interface BuiltinRuleOptionsByName
   }
   'no-implicit-globals': unknown
   'no-implied-eval': unknown
-  'no-import-assign': never
+  'no-import-assign': unknown
   'no-inline-comments': {
     ignorePattern?: string
   }
@@ -1572,9 +1491,7 @@ export interface BuiltinRuleOptionsByName
       blockScopedFunctions?: 'Allow' | 'Disallow'
     },
   ]
-  'no-invalid-regexp': {
-    allowConstructorFlags?: readonly unknown[]
-  }
+  'no-invalid-regexp': unknown
   'no-irregular-whitespace': {
     skipStrings?: boolean
     skipComments?: boolean
@@ -1582,73 +1499,44 @@ export interface BuiltinRuleOptionsByName
     skipTemplates?: boolean
     skipJSXText?: boolean
   }
-  'no-iterator': never
-  'no-label-var': never
-  'no-labels': {
-    allowLoop?: boolean
-    allowSwitch?: boolean
-  }
+  'no-iterator': unknown
+  'no-label-var': unknown
+  'no-labels': unknown
   'no-lone-blocks': never
   'no-lonely-if': never
   'no-loop-func': never
   'no-loss-of-precision': never
-  'no-magic-numbers': {
-    ignore?: readonly unknown[]
-    ignoreArrayIndexes?: boolean
-    ignoreDefaultValues?: boolean
-    ignoreClassFieldInitialValues?: boolean
-    enforceConst?: boolean
-    detectObjects?: boolean
-    ignoreEnums?: boolean
-    ignoreNumericLiteralTypes?: boolean
-    ignoreReadonlyClassProperties?: boolean
-    ignoreTypeIndexes?: boolean
-  }
+  'no-magic-numbers': unknown
   'no-misleading-character-class': {
     allowEscape?: boolean
   }
   'no-multi-assign': {
     ignoreNonDeclaration?: boolean
   }
-  'no-multi-str': never
-  'no-negated-condition': never
-  'no-nested-ternary': never
+  'no-multi-str': unknown
+  'no-negated-condition': unknown
+  'no-nested-ternary': unknown
   'no-new': never
   'no-new-func': never
-  'no-new-native-nonconstructor': never
+  'no-new-native-nonconstructor': unknown
   'no-new-wrappers': never
-  'no-nonoctal-decimal-escape': never
-  'no-obj-calls': never
-  'no-object-constructor': never
+  'no-nonoctal-decimal-escape': unknown
+  'no-obj-calls': unknown
+  'no-object-constructor': unknown
   'no-param-reassign': {
     props?: boolean
     ignorePropertyModificationsFor?: unknown
     ignorePropertyModificationsForRegex?: readonly string[]
   }
-  'no-plusplus': {
-    allowForLoopAfterthoughts?: boolean
-  }
+  'no-plusplus': unknown
   'no-promise-executor-return': {
     allowVoid?: boolean
   }
   'no-proto': never
-  'no-prototype-builtins': never
-  'no-redeclare': {
-    builtinGlobals?: boolean
-  }
-  'no-regex-spaces': never
-  'no-restricted-exports': {
-    restrictedNamedExports?: unknown
-    restrictedNamedExportsPattern?: string
-    restrictDefaultExports?: {
-      defaultFrom?: boolean
-      direct?: boolean
-      named?: boolean
-      namedFrom?: boolean
-      namespaceFrom?: boolean
-    }
-    hasDefaultRestrictedNamedExport?: boolean
-  }
+  'no-prototype-builtins': unknown
+  'no-redeclare': unknown
+  'no-regex-spaces': unknown
+  'no-restricted-exports': unknown
   'no-restricted-globals': {
     restrictedGlobals?: unknown
   }
@@ -1660,16 +1548,14 @@ export interface BuiltinRuleOptionsByName
     allowObjects?: readonly string[]
     allowProperties?: readonly string[]
   }[]
-  'no-return-assign': 'always' | 'except-parens'
+  'no-return-assign': unknown
   'no-script-url': never
-  'no-self-assign': {
-    props?: boolean
-  }
+  'no-self-assign': unknown
   'no-self-compare': never
   'no-sequences': {
     allowInParentheses?: boolean
   }
-  'no-setter-return': never
+  'no-setter-return': unknown
   'no-shadow': {
     hoist?: 'all' | 'functions' | 'functions-and-types' | 'never' | 'types'
     allow?: readonly string[]
@@ -1683,13 +1569,11 @@ export interface BuiltinRuleOptionsByName
   }
   'no-sparse-arrays': never
   'no-template-curly-in-string': never
-  'no-ternary': never
+  'no-ternary': unknown
   'no-this-before-super': never
   'no-throw-literal': never
   'no-unassigned-vars': never
-  'no-undef': {
-    typeof?: boolean
-  }
+  'no-undef': unknown
   'no-undefined': never
   'no-underscore-dangle': {
     allowAfterSuper?: boolean
@@ -1704,15 +1588,11 @@ export interface BuiltinRuleOptionsByName
   }
   'no-unexpected-multiline': never
   'no-unmodified-loop-condition': never
-  'no-unneeded-ternary': {
-    defaultAssignment?: boolean
-  }
-  'no-unreachable': never
+  'no-unneeded-ternary': unknown
+  'no-unreachable': unknown
   'no-unreachable-loop': unknown
-  'no-unsafe-finally': never
-  'no-unsafe-negation': {
-    enforceForOrderingRelations?: boolean
-  }
+  'no-unsafe-finally': unknown
+  'no-unsafe-negation': unknown
   'no-unsafe-optional-chaining': {
     disallowArithmeticOperators?: boolean
   }
@@ -1752,104 +1632,55 @@ export interface BuiltinRuleOptionsByName
     variables?: boolean
   }
   'no-useless-assignment': never
-  'no-useless-backreference': never
+  'no-useless-backreference': unknown
   'no-useless-call': never
   'no-useless-catch': never
-  'no-useless-computed-key': {
-    enforceForClassMembers?: boolean
-  }
+  'no-useless-computed-key': unknown
   'no-useless-concat': never
-  'no-useless-constructor': never
+  'no-useless-constructor': unknown
   'no-useless-escape': {
     allowRegexCharacters?: readonly unknown[]
   }
-  'no-useless-rename': {
-    ignoreDestructuring?: boolean
-    ignoreImport?: boolean
-    ignoreExport?: boolean
-  }
+  'no-useless-rename': unknown
   'no-useless-return': never
-  'no-var': never
+  'no-var': unknown
   'no-void': {
     allowAsStatement?: boolean
   }
   'no-warning-comments': unknown
   'no-with': never
-  'object-shorthand': readonly [
-    (
-      | 'always'
-      | 'methods'
-      | 'properties'
-      | 'consistent'
-      | 'consistent-as-needed'
-      | 'never'
-    ),
-    {
-      avoidQuotes?: boolean
-      ignoreConstructors?: boolean
-      avoidExplicitReturnArrows?: boolean
-      methodsIgnorePattern?: string
-    },
-  ]
+  'object-shorthand': unknown
   'one-var': unknown
-  'operator-assignment': 'always' | 'never'
+  'operator-assignment': unknown
   'prefer-arrow-callback': unknown
   'prefer-const': {
     destructuring?: 'any' | 'all'
     ignoreReadBeforeAssign?: boolean
   }
-  'prefer-destructuring': {
-    VariableDeclarator?: {
-      array?: boolean
-      object?: boolean
-    }
-    AssignmentExpression?: {
-      array?: boolean
-      object?: boolean
-    }
-    enforceForRenamedProperties?: boolean
-  }
+  'prefer-destructuring': unknown
   'prefer-exponentiation-operator': never
   'prefer-named-capture-group': unknown
-  'prefer-numeric-literals': never
+  'prefer-numeric-literals': unknown
   'prefer-object-has-own': never
-  'prefer-object-spread': never
+  'prefer-object-spread': unknown
   'prefer-promise-reject-errors': {
     allowEmptyReject?: boolean
   }
   'prefer-regex-literals': unknown
-  'prefer-rest-params': never
-  'prefer-spread': never
-  'prefer-template': never
-  'preserve-caught-error': {
-    requireCatchParameter?: boolean
-  }
+  'prefer-rest-params': unknown
+  'prefer-spread': unknown
+  'prefer-template': unknown
+  'preserve-caught-error': unknown
   radix: 'always' | 'as-needed'
-  'require-await': never
+  'require-await': unknown
   'require-unicode-regexp': {
     requireFlag?: 'u' | 'v'
   }
   'require-yield': never
-  'sort-imports': {
-    ignoreCase?: boolean
-    ignoreDeclarationSort?: boolean
-    ignoreMemberSort?: boolean
-    allowSeparatedGroups?: boolean
-    memberSyntaxSortOrder?: readonly ('None' | 'All' | 'Multiple' | 'Single')[]
-  }
-  'sort-keys': readonly [
-    'Desc' | 'Asc',
-    {
-      caseSensitive?: boolean
-      natural?: boolean
-      minKeys?: number
-      allowLineSeparatedGroups?: boolean
-    },
-  ]
-  'sort-vars': {
-    ignoreCase?: boolean
-  }
-  'symbol-description': never
+  'sort-imports': unknown
+  'sort-keys': unknown
+  'sort-vars': unknown
+  'symbol-description': unknown
   'unicode-bom': 'always' | 'never'
   'use-isnan': {
     enforceForSwitchCase?: boolean
@@ -1858,14 +1689,8 @@ export interface BuiltinRuleOptionsByName
   'valid-typeof': {
     requireStringLiterals?: boolean
   }
-  'vars-on-top': never
-  yoda: readonly [
-    'never' | 'always',
-    {
-      exceptRange?: boolean
-      onlyEquality?: boolean
-    },
-  ]
+  'vars-on-top': unknown
+  yoda: unknown
   '@typescript-eslint/adjacent-overload-signatures': never
   '@typescript-eslint/array-type': {
     default?: 'array' | 'array-simple' | 'generic'
@@ -1880,22 +1705,14 @@ export interface BuiltinRuleOptionsByName
     minimumDescriptionLength?: number
   }
   '@typescript-eslint/ban-tslint-comment': never
-  '@typescript-eslint/ban-types': never
-  '@typescript-eslint/class-literal-property-style': 'Fields' | 'Getters'
+  '@typescript-eslint/ban-types': unknown
+  '@typescript-eslint/class-literal-property-style': unknown
   '@typescript-eslint/consistent-generic-constructors': {
     option?: 'constructor' | 'type-annotation'
   }
-  '@typescript-eslint/consistent-indexed-object-style':
-    | 'record'
-    | 'index-signature'
-  '@typescript-eslint/consistent-return': {
-    treatUndefinedAsUnspecified?: boolean
-  }
-  '@typescript-eslint/consistent-type-assertions': {
-    assertionStyle?: 'as' | 'angle-bracket' | 'never'
-    objectLiteralTypeAssertions?: 'allow' | 'allow-as-parameter' | 'never'
-    arrayLiteralTypeAssertions?: 'allow' | 'allow-as-parameter' | 'never'
-  }
+  '@typescript-eslint/consistent-indexed-object-style': unknown
+  '@typescript-eslint/consistent-return': unknown
+  '@typescript-eslint/consistent-type-assertions': unknown
   '@typescript-eslint/consistent-type-definitions': 'interface' | 'type'
   '@typescript-eslint/consistent-type-exports': {
     fixMixedExportsWithInlineTypeSpecifier?: boolean
@@ -1905,64 +1722,27 @@ export interface BuiltinRuleOptionsByName
     fixStyle?: 'separate-type-imports' | 'inline-type-imports'
     prefer?: 'type-imports' | 'no-type-imports'
   }
-  '@typescript-eslint/dot-notation': {
-    allowIndexSignaturePropertyAccess?: boolean
-    allowKeywords?: boolean
-    allowPattern?: string
-    allowPrivateClassPropertyAccess?: boolean
-    allowProtectedClassPropertyAccess?: boolean
-  }
-  '@typescript-eslint/explicit-function-return-type': {
-    allowExpressions?: boolean
-    allowTypedFunctionExpressions?: boolean
-    allowDirectConstAssertionInArrowFunctions?: boolean
-    allowConciseArrowFunctionExpressionsStartingWithVoid?: boolean
-    allowFunctionsWithoutTypeParameters?: boolean
-    allowedNames?: unknown
-    allowHigherOrderFunctions?: boolean
-    allowIIFEs?: boolean
-  }
-  '@typescript-eslint/explicit-member-accessibility': {
-    accessibility?: 'explicit' | 'no-public' | 'off'
-    overrides?: {
-      accessors?: 'explicit' | 'no-public' | 'off'
-      constructors?: 'explicit' | 'no-public' | 'off'
-      methods?: 'explicit' | 'no-public' | 'off'
-      parameterProperties?: 'explicit' | 'no-public' | 'off'
-      properties?: 'explicit' | 'no-public' | 'off'
-    }
-    ignoredMethodNames?: readonly string[]
-  }
-  '@typescript-eslint/explicit-module-boundary-types': {
-    allowArgumentsExplicitlyTypedAsAny?: boolean
-    allowDirectConstAssertionInArrowFunctions?: boolean
-    allowedNames?: readonly string[]
-    allowHigherOrderFunctions?: boolean
-    allowOverloadFunctions?: boolean
-    allowTypedFunctionExpressions?: boolean
-  }
+  '@typescript-eslint/dot-notation': unknown
+  '@typescript-eslint/explicit-function-return-type': unknown
+  '@typescript-eslint/explicit-member-accessibility': unknown
+  '@typescript-eslint/explicit-module-boundary-types': unknown
   '@typescript-eslint/method-signature-style': unknown
-  '@typescript-eslint/no-array-delete': never
+  '@typescript-eslint/no-array-delete': unknown
   '@typescript-eslint/no-base-to-string': {
     checkUnknown?: boolean
     ignoredTypeNames?: readonly string[]
   }
-  '@typescript-eslint/no-confusing-non-null-assertion': never
+  '@typescript-eslint/no-confusing-non-null-assertion': unknown
   '@typescript-eslint/no-confusing-void-expression': {
     ignoreArrowShorthand?: boolean
     ignoreVoidOperator?: boolean
     ignoreVoidReturningFunctions?: boolean
   }
-  '@typescript-eslint/no-deprecated': {
-    allow?: readonly unknown[]
-  }
+  '@typescript-eslint/no-deprecated': unknown
   '@typescript-eslint/no-duplicate-enum-values': never
-  '@typescript-eslint/no-duplicate-type-constituents': {
-    ignoreIntersections?: boolean
-    ignoreUnions?: boolean
-  }
+  '@typescript-eslint/no-duplicate-type-constituents': unknown
   '@typescript-eslint/no-dynamic-delete': never
-  '@typescript-eslint/no-empty-interface': never
+  '@typescript-eslint/no-empty-interface': unknown
   '@typescript-eslint/no-empty-object-type': {
     allowInterfaces?: 'never' | 'always' | 'with-single-extends'
     allowObjectTypes?: 'never' | 'always'
@@ -1998,10 +1778,8 @@ export interface BuiltinRuleOptionsByName
     allowAsThisParameter?: boolean
     allowInGenericTypeArguments?: unknown
   }
-  '@typescript-eslint/no-meaningless-void-operator': {
-    checkNever?: boolean
-  }
-  '@typescript-eslint/no-misused-new': never
+  '@typescript-eslint/no-meaningless-void-operator': unknown
+  '@typescript-eslint/no-misused-new': unknown
   '@typescript-eslint/no-misused-promises': {
     checksConditionals?: boolean
     checksSpreads?: boolean
@@ -2011,21 +1789,16 @@ export interface BuiltinRuleOptionsByName
     allow?: readonly unknown[]
   }
   '@typescript-eslint/no-mixed-enums': never
-  '@typescript-eslint/no-namespace': {
-    allowDeclarations?: boolean
-    allowDefinitionFiles?: boolean
-  }
+  '@typescript-eslint/no-namespace': unknown
   '@typescript-eslint/no-non-null-asserted-nullish-coalescing': never
-  '@typescript-eslint/no-non-null-asserted-optional-chain': never
-  '@typescript-eslint/no-non-null-assertion': never
-  '@typescript-eslint/no-redundant-type-constituents': never
+  '@typescript-eslint/no-non-null-asserted-optional-chain': unknown
+  '@typescript-eslint/no-non-null-assertion': unknown
+  '@typescript-eslint/no-redundant-type-constituents': unknown
   '@typescript-eslint/no-require-imports': {
     allow?: readonly string[]
     allowAsImport?: boolean
   }
-  '@typescript-eslint/no-restricted-types': {
-    types?: unknown
-  }
+  '@typescript-eslint/no-restricted-types': unknown
   '@typescript-eslint/no-this-alias': {
     allowDestructuring?: boolean
   }
@@ -2033,39 +1806,31 @@ export interface BuiltinRuleOptionsByName
     allowComparingNullableBooleansToFalse?: boolean
     allowComparingNullableBooleansToTrue?: boolean
   }
-  '@typescript-eslint/no-unnecessary-condition': {
-    allowConstantLoopConditions?: unknown
-    checkTypePredicates?: boolean
-  }
+  '@typescript-eslint/no-unnecessary-condition': unknown
   '@typescript-eslint/no-unnecessary-parameter-property-assignment': never
   '@typescript-eslint/no-unnecessary-qualifier': never
   '@typescript-eslint/no-unnecessary-template-expression': never
-  '@typescript-eslint/no-unnecessary-type-arguments': never
-  '@typescript-eslint/no-unnecessary-type-assertion': {
-    checkLiteralConstAssertions?: boolean
-    typesToIgnore?: readonly string[]
-  }
-  '@typescript-eslint/no-unnecessary-type-constraint': never
+  '@typescript-eslint/no-unnecessary-type-arguments': unknown
+  '@typescript-eslint/no-unnecessary-type-assertion': unknown
+  '@typescript-eslint/no-unnecessary-type-constraint': unknown
   '@typescript-eslint/no-unnecessary-type-conversion': never
   '@typescript-eslint/no-unnecessary-type-parameters': never
   '@typescript-eslint/no-unsafe-argument': never
-  '@typescript-eslint/no-unsafe-assignment': never
+  '@typescript-eslint/no-unsafe-assignment': unknown
   '@typescript-eslint/no-unsafe-call': never
   '@typescript-eslint/no-unsafe-class-instance-assignment': unknown
   '@typescript-eslint/no-unsafe-declaration-merging': never
   '@typescript-eslint/no-unsafe-enum-assignment': unknown
-  '@typescript-eslint/no-unsafe-enum-comparison': never
+  '@typescript-eslint/no-unsafe-enum-comparison': unknown
   '@typescript-eslint/no-unsafe-function-type': never
-  '@typescript-eslint/no-unsafe-member-access': {
-    allowOptionalChaining?: boolean
-  }
+  '@typescript-eslint/no-unsafe-member-access': unknown
   '@typescript-eslint/no-unsafe-return': never
-  '@typescript-eslint/no-unsafe-type-assertion': never
-  '@typescript-eslint/no-unsafe-unary-minus': never
+  '@typescript-eslint/no-unsafe-type-assertion': unknown
+  '@typescript-eslint/no-unsafe-unary-minus': unknown
   '@typescript-eslint/no-useless-default-assignment': never
-  '@typescript-eslint/no-useless-empty-export': never
-  '@typescript-eslint/no-var-requires': never
-  '@typescript-eslint/no-wrapper-object-types': never
+  '@typescript-eslint/no-useless-empty-export': unknown
+  '@typescript-eslint/no-var-requires': unknown
+  '@typescript-eslint/no-wrapper-object-types': unknown
   '@typescript-eslint/non-nullable-type-assertion-style': never
   '@typescript-eslint/only-throw-error': {
     allow?: readonly unknown[]
@@ -2088,21 +1853,12 @@ export interface BuiltinRuleOptionsByName
   '@typescript-eslint/prefer-as-const': never
   '@typescript-eslint/prefer-enum-initializers': never
   '@typescript-eslint/prefer-find': never
-  '@typescript-eslint/prefer-for-of': never
+  '@typescript-eslint/prefer-for-of': unknown
   '@typescript-eslint/prefer-function-type': never
-  '@typescript-eslint/prefer-includes': never
-  '@typescript-eslint/prefer-literal-enum-member': {
-    allowBitwiseExpressions?: boolean
-  }
-  '@typescript-eslint/prefer-namespace-keyword': never
-  '@typescript-eslint/prefer-nullish-coalescing': {
-    ignoreBooleanCoercion?: boolean
-    ignoreConditionalTests?: boolean
-    ignoreIfStatements?: boolean
-    ignoreMixedLogicalExpressions?: boolean
-    ignoreTernaryTests?: boolean
-    ignorePrimitives?: unknown
-  }
+  '@typescript-eslint/prefer-includes': unknown
+  '@typescript-eslint/prefer-literal-enum-member': unknown
+  '@typescript-eslint/prefer-namespace-keyword': unknown
+  '@typescript-eslint/prefer-nullish-coalescing': unknown
   '@typescript-eslint/prefer-optional-chain': {
     allowPotentiallyUnsafeFixesThatModifyTheReturnTypeIKnowWhatImDoing?: boolean
     checkAny?: boolean
@@ -2119,9 +1875,7 @@ export interface BuiltinRuleOptionsByName
     allowThrowingAny?: boolean
     allowThrowingUnknown?: boolean
   }
-  '@typescript-eslint/prefer-readonly': {
-    onlyInlineLambdas?: boolean
-  }
+  '@typescript-eslint/prefer-readonly': unknown
   '@typescript-eslint/prefer-readonly-parameter-types': {
     allow?: readonly unknown[]
     checkParameterProperties?: boolean
@@ -2129,12 +1883,10 @@ export interface BuiltinRuleOptionsByName
     treatMethodsAsReadonly?: boolean
   }
   '@typescript-eslint/prefer-reduce-type-parameter': never
-  '@typescript-eslint/prefer-regexp-exec': never
-  '@typescript-eslint/prefer-return-this-type': never
-  '@typescript-eslint/prefer-string-starts-ends-with': {
-    allowSingleElementEquality?: 'always' | 'never'
-  }
-  '@typescript-eslint/prefer-ts-expect-error': never
+  '@typescript-eslint/prefer-regexp-exec': unknown
+  '@typescript-eslint/prefer-return-this-type': unknown
+  '@typescript-eslint/prefer-string-starts-ends-with': unknown
+  '@typescript-eslint/prefer-ts-expect-error': unknown
   '@typescript-eslint/promise-function-async': {
     allowAny?: boolean
     allowedPromiseNames?: readonly string[]
@@ -2143,10 +1895,8 @@ export interface BuiltinRuleOptionsByName
     checkFunctionExpressions?: boolean
     checkMethodDeclarations?: boolean
   }
-  '@typescript-eslint/related-getter-setter-pairs': never
-  '@typescript-eslint/require-array-sort-compare': {
-    ignoreStringArrays?: boolean
-  }
+  '@typescript-eslint/related-getter-setter-pairs': unknown
+  '@typescript-eslint/require-array-sort-compare': unknown
   '@typescript-eslint/require-await': never
   '@typescript-eslint/restrict-plus-operands': {
     allowAny?: boolean
@@ -2184,20 +1934,13 @@ export interface BuiltinRuleOptionsByName
   '@typescript-eslint/strict-void-return': {
     allowReturnAny?: boolean
   }
-  '@typescript-eslint/switch-exhaustiveness-check': {
-    allowDefaultCaseForExhaustiveSwitch?: boolean
-    considerDefaultExhaustiveForUnions?: boolean
-    defaultCaseCommentPattern?: string
-    requireDefaultForNonUnion?: boolean
-  }
+  '@typescript-eslint/switch-exhaustiveness-check': unknown
   '@typescript-eslint/triple-slash-reference': {
     lib?: 'always' | 'never'
     path?: 'always' | 'never'
     types?: 'always' | 'never' | 'prefer-import'
   }
-  '@typescript-eslint/unbound-method': {
-    ignoreStatic?: boolean
-  }
+  '@typescript-eslint/unbound-method': unknown
   '@typescript-eslint/unified-signatures': {
     ignoreDifferentlyNamedParameters?: boolean
     ignoreOverloadsWithDifferentJSDoc?: boolean

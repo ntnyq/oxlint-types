@@ -14,6 +14,6 @@ export type ReactPerfRuleName = (typeof REACT_PERF_RULE_NAMES)[number]
 export interface ReactPerfRuleOptionsByName {
   'react-perf/jsx-no-jsx-as-prop': never
   'react-perf/jsx-no-new-array-as-prop': never
-  'react-perf/jsx-no-new-function-as-prop': never
+  'react-perf/jsx-no-new-function-as-prop': unknown
   'react-perf/jsx-no-new-object-as-prop': never
 }

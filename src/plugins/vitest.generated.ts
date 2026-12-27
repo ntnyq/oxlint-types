@@ -87,35 +87,28 @@ export const VITEST_RULE_NAMES = [
 export type VitestRuleName = (typeof VITEST_RULE_NAMES)[number]
 
 export interface VitestRuleOptionsByName {
-  'vitest/consistent-each-for': {
-    describe?: 'For' | 'Each'
-    suite?: 'For' | 'Each'
-    test?: 'For' | 'Each'
-    it?: 'For' | 'Each'
-  }
+  'vitest/consistent-each-for': unknown
   'vitest/consistent-test-filename': {
     allTestPattern?: unknown
     pattern?: unknown
   }
   'vitest/consistent-test-it': unknown
-  'vitest/consistent-vitest-vi': {
-    fn?: 'Vi' | 'Vitest'
-  }
+  'vitest/consistent-vitest-vi': unknown
   'vitest/expect-expect': unknown
-  'vitest/hoisted-apis-on-top': never
+  'vitest/hoisted-apis-on-top': unknown
   'vitest/max-expects': unknown
   'vitest/max-nested-describe': unknown
   'vitest/no-alias-methods': never
   'vitest/no-commented-out-tests': never
   'vitest/no-conditional-expect': never
-  'vitest/no-conditional-in-test': never
-  'vitest/no-conditional-tests': never
+  'vitest/no-conditional-in-test': unknown
+  'vitest/no-conditional-tests': unknown
   'vitest/no-disabled-tests': never
   'vitest/no-duplicate-hooks': never
-  'vitest/no-focused-tests': never
+  'vitest/no-focused-tests': unknown
   'vitest/no-hooks': unknown
   'vitest/no-identical-title': never
-  'vitest/no-import-node-test': never
+  'vitest/no-import-node-test': unknown
   'vitest/no-importing-vitest-globals': never
   'vitest/no-interpolation-in-snapshots': never
   'vitest/no-large-snapshots': unknown
@@ -139,45 +132,45 @@ export interface VitestRuleOptionsByName {
   'vitest/prefer-called-times': never
   'vitest/prefer-called-with': never
   'vitest/prefer-comparison-matcher': never
-  'vitest/prefer-describe-function-title': never
+  'vitest/prefer-describe-function-title': unknown
   'vitest/prefer-each': never
   'vitest/prefer-equality-matcher': never
   'vitest/prefer-expect-assertions': unknown
   'vitest/prefer-expect-resolves': never
   'vitest/prefer-expect-type-of': never
   'vitest/prefer-hooks-in-order': never
-  'vitest/prefer-hooks-on-top': never
+  'vitest/prefer-hooks-on-top': unknown
   'vitest/prefer-import-in-mock': {
     fixable?: boolean
   }
-  'vitest/prefer-importing-vitest-globals': never
+  'vitest/prefer-importing-vitest-globals': unknown
   'vitest/prefer-lowercase-title': unknown
   'vitest/prefer-mock-promise-shorthand': never
   'vitest/prefer-mock-return-shorthand': never
   'vitest/prefer-snapshot-hint': unknown
-  'vitest/prefer-spy-on': never
+  'vitest/prefer-spy-on': unknown
   'vitest/prefer-strict-boolean-matchers': never
-  'vitest/prefer-strict-equal': never
+  'vitest/prefer-strict-equal': unknown
   'vitest/prefer-to-be': never
   'vitest/prefer-to-be-falsy': never
   'vitest/prefer-to-be-object': never
-  'vitest/prefer-to-be-truthy': never
-  'vitest/prefer-to-contain': never
-  'vitest/prefer-to-have-been-called-times': never
-  'vitest/prefer-to-have-length': never
-  'vitest/prefer-todo': never
+  'vitest/prefer-to-be-truthy': unknown
+  'vitest/prefer-to-contain': unknown
+  'vitest/prefer-to-have-been-called-times': unknown
+  'vitest/prefer-to-have-length': unknown
+  'vitest/prefer-todo': unknown
   'vitest/require-awaited-expect-poll': never
   'vitest/require-hook': unknown
   'vitest/require-local-test-context-for-concurrent-snapshots': never
   'vitest/require-mock-type-parameters': {
     checkImportFunctions?: boolean
   }
-  'vitest/require-test-timeout': never
+  'vitest/require-test-timeout': unknown
   'vitest/require-to-throw-message': never
   'vitest/require-top-level-describe': unknown
   'vitest/valid-describe-callback': never
   'vitest/valid-expect': unknown
-  'vitest/valid-expect-in-promise': never
+  'vitest/valid-expect-in-promise': unknown
   'vitest/valid-title': unknown
   'vitest/warn-todo': never
 }

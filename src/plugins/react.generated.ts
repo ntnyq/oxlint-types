@@ -93,16 +93,9 @@ export const REACT_RULE_NAMES = [
 export type ReactRuleName = (typeof REACT_RULE_NAMES)[number]
 
 export interface ReactRuleOptionsByName {
-  'react/button-has-type': {
-    button?: boolean
-    submit?: boolean
-    reset?: boolean
-  }
+  'react/button-has-type': unknown
   'react/capitalized-calls': unknown
-  'react/checked-requires-onchange-or-readonly': {
-    ignoreMissingProperties?: boolean
-    ignoreExclusiveCheckedAttribute?: boolean
-  }
+  'react/checked-requires-onchange-or-readonly': unknown
   'react/display-name': {
     ignoreTranspilerName?: boolean
     checkContextObjects?: boolean
@@ -112,23 +105,17 @@ export interface ReactRuleOptionsByName {
     additionalHooks?: string
   }
   'react/exhaustive-effect-dependencies': unknown
-  'react/forbid-component-props': {
-    forbid?: readonly unknown[]
-  }
-  'react/forbid-dom-props': {
-    forbid?: readonly unknown[]
-  }
-  'react/forbid-elements': {
-    forbid?: readonly unknown[]
-  }
-  'react/forward-ref-uses-ref': never
+  'react/forbid-component-props': unknown
+  'react/forbid-dom-props': unknown
+  'react/forbid-elements': unknown
+  'react/forward-ref-uses-ref': unknown
   'react/function-component-definition': unknown
   'react/globals': unknown
   'react/hook-use-state': {
     allowDestructuredState?: boolean
   }
   'react/hooks': unknown
-  'react/iframe-missing-sandbox': never
+  'react/iframe-missing-sandbox': unknown
   'react/immutability': unknown
   'react/incompatible-library': unknown
   'react/invariant': unknown
@@ -140,17 +127,13 @@ export interface ReactRuleOptionsByName {
       assumeUndefinedIsFalse?: boolean
     },
   ]
-  'react/jsx-curly-brace-presence': {
-    props?: 'always' | 'never' | 'ignore'
-    children?: 'always' | 'never' | 'ignore'
-    propElementValues?: 'always' | 'never' | 'ignore'
-  }
+  'react/jsx-curly-brace-presence': unknown
   'react/jsx-filename-extension': {
     allow?: 'always' | 'as-needed'
     extensions?: readonly string[]
     ignoreFilesWithoutCode?: boolean
   }
-  'react/jsx-fragments': 'syntax' | 'element'
+  'react/jsx-fragments': unknown
   'react/jsx-handler-names': {
     checkInlineFunctions?: boolean
     checkLocalVariables?: boolean
@@ -160,29 +143,14 @@ export interface ReactRuleOptionsByName {
     eventHandlerRegex?: string
     eventHandlerPropRegex?: string
   }
-  'react/jsx-key': {
-    checkKeyMustBeforeSpread?: boolean
-    warnOnDuplicates?: boolean
-    checkFragmentShorthand?: boolean
-  }
-  'react/jsx-max-depth': {
-    max?: number
-  }
+  'react/jsx-key': unknown
+  'react/jsx-max-depth': unknown
   'react/jsx-no-comment-textnodes': never
-  'react/jsx-no-constructed-context-values': never
+  'react/jsx-no-constructed-context-values': unknown
   'react/jsx-no-duplicate-props': never
   'react/jsx-no-literals': unknown
-  'react/jsx-no-script-url': {
-    includeFromSettings?: boolean
-    components?: unknown
-  }
-  'react/jsx-no-target-blank': {
-    enforceDynamicLinks?: 'always' | 'never'
-    warnOnSpreadAttributes?: boolean
-    allowReferrer?: boolean
-    links?: boolean
-    forms?: boolean
-  }
+  'react/jsx-no-script-url': unknown
+  'react/jsx-no-target-blank': unknown
   'react/jsx-no-undef': never
   'react/jsx-no-useless-fragment': {
     allowExpressions?: boolean
@@ -194,15 +162,10 @@ export interface ReactRuleOptionsByName {
     ignore?: readonly string[]
   }
   'react/jsx-props-no-spread-multi': never
-  'react/jsx-props-no-spreading': {
-    html?: 'ignore' | 'enforce'
-    custom?: 'ignore' | 'enforce'
-    explicitSpread?: 'ignore' | 'enforce'
-    exceptions?: readonly string[]
-  }
+  'react/jsx-props-no-spreading': unknown
   'react/memo-dependencies': unknown
-  'react/no-array-index-key': never
-  'react/no-children-prop': never
+  'react/no-array-index-key': unknown
+  'react/no-children-prop': unknown
   'react/no-clone-element': never
   'react/no-danger': never
   'react/no-danger-with-children': never
@@ -215,36 +178,24 @@ export interface ReactRuleOptionsByName {
   'react/no-multi-comp': {
     ignoreStateless?: boolean
   }
-  'react/no-namespace': never
+  'react/no-namespace': unknown
   'react/no-object-type-as-default-prop': unknown
   'react/no-react-children': never
   'react/no-redundant-should-component-update': never
   'react/no-render-return-value': never
-  'react/no-set-state': never
-  'react/no-string-refs': {
-    noTemplateLiterals?: boolean
-  }
-  'react/no-this-in-sfc': never
+  'react/no-set-state': unknown
+  'react/no-string-refs': unknown
+  'react/no-this-in-sfc': unknown
   'react/no-unescaped-entities': never
-  'react/no-unknown-property': {
-    ignore?: unknown
-  }
+  'react/no-unknown-property': unknown
   'react/no-unsafe': {
     checkAliases?: boolean
   }
   'react/no-unstable-nested-components': unknown
-  'react/no-will-update-set-state': 'allowed' | 'disallow-in-func'
-  'react/only-export-components': {
-    allowExportNames?: unknown
-    allowConstantExport?: boolean
-    customHOCs?: readonly string[]
-    checkJS?: boolean
-  }
-  'react/prefer-es6-class': 'always' | 'never'
-  'react/prefer-function-component': {
-    allowErrorBoundary?: boolean
-    allowJsxUtilityClass?: boolean
-  }
+  'react/no-will-update-set-state': unknown
+  'react/only-export-components': unknown
+  'react/prefer-es6-class': unknown
+  'react/prefer-function-component': unknown
   'react/preserve-manual-memoization': unknown
   'react/purity': unknown
   'react/react-in-jsx-scope': never
@@ -252,13 +203,10 @@ export interface ReactRuleOptionsByName {
   'react/require-render-return': never
   'react/rule-suppression': unknown
   'react/rules-of-hooks': never
-  'react/self-closing-comp': {
-    component?: boolean
-    html?: boolean
-  }
+  'react/self-closing-comp': unknown
   'react/set-state-in-effect': unknown
   'react/set-state-in-render': unknown
-  'react/state-in-constructor': 'always' | 'never'
+  'react/state-in-constructor': unknown
   'react/static-components': unknown
   'react/style-prop-object': {
     allow?: readonly string[]
@@ -267,6 +215,6 @@ export interface ReactRuleOptionsByName {
   'react/todo': unknown
   'react/unsupported-syntax': unknown
   'react/use-memo': unknown
-  'react/void-dom-elements-no-children': never
+  'react/void-dom-elements-no-children': unknown
   'react/void-use-memo': unknown
 }
