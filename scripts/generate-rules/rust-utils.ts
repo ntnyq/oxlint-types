@@ -110,8 +110,8 @@ function pushPart(parts: string[], value: string): void {
 
 /**
  * Splits a string by a delimiter while keeping nested generic/tuple/map sections intact.
- * @param input Source text to split.
- * @param delimiter Delimiter character at top-level nesting only.
+ * @param input - Source text to split.
+ * @param delimiter - Delimiter character at top-level nesting only.
  * @returns Trimmed parts split at top-level delimiter occurrences.
  */
 export function splitTopLevel(input: string, delimiter: string): string[] {
@@ -144,7 +144,7 @@ export function splitTopLevel(input: string, delimiter: string): string[] {
 
 /**
  * Unescapes a Rust string literal body into normal JS text.
- * @param input Raw Rust string-literal body.
+ * @param input - Raw Rust string-literal body.
  * @returns Unescaped JavaScript string.
  */
 export function unescapeRustStringLiteral(input: string): string {
@@ -158,8 +158,8 @@ export function unescapeRustStringLiteral(input: string): string {
 
 /**
  * Extracts a serde string-like attribute value, e.g. `rename = "foo"`.
- * @param attrs Attribute snippet text.
- * @param name Attribute key to extract.
+ * @param attrs - Attribute snippet text.
+ * @param name - Attribute key to extract.
  * @returns Decoded attribute value or null when not found.
  */
 export function extractSerdeStringAttr(
@@ -216,7 +216,7 @@ export function extractSerdeStringAttr(
 
 /**
  * Reads `rename_all` from serde attributes.
- * @param attrs Attribute snippet text.
+ * @param attrs - Attribute snippet text.
  * @returns rename_all strategy name or null.
  */
 export function extractRenameAll(attrs: string): string | null {
@@ -225,7 +225,7 @@ export function extractRenameAll(attrs: string): string | null {
 
 /**
  * Reads `rename` from serde attributes with a permissive fallback parser.
- * @param attrs Attribute snippet text.
+ * @param attrs - Attribute snippet text.
  * @returns Explicit rename value or null when missing.
  */
 export function extractRename(attrs: string): string | null {
@@ -244,8 +244,8 @@ export function extractRename(attrs: string): string | null {
 
 /**
  * Applies serde `rename_all` policy for known naming styles.
- * @param input Original field or variant name.
- * @param rule rename_all rule name.
+ * @param input - Original field or variant name.
+ * @param rule - rename_all rule name.
  * @returns Serialized name after rule normalization.
  */
 export function applyRenameAll(input: string, rule: string | null): string {
@@ -288,7 +288,7 @@ export function applyRenameAll(input: string, rule: string | null): string {
 
 /**
  * Normalizes Rust type text for simpler matching.
- * @param typeText Raw Rust type text.
+ * @param typeText - Raw Rust type text.
  * @returns Type text normalized for parser matching.
  */
 export function cleanupRustType(typeText: string): string {
@@ -302,7 +302,7 @@ export function cleanupRustType(typeText: string): string {
 
 /**
  * Splits generic argument list from a generic Rust type expression.
- * @param typeText Generic Rust type expression.
+ * @param typeText - Generic Rust type expression.
  * @returns Top-level generic argument list.
  */
 export function splitGenericArguments(typeText: string): string[] {
@@ -317,8 +317,8 @@ export function splitGenericArguments(typeText: string): string[] {
 
 /**
  * Unwraps wrappers like `Option<T>` or `Vec<T>`, returning the inner type text.
- * @param typeText Raw Rust type text.
- * @param wrapper Wrapper type name to match.
+ * @param typeText - Raw Rust type text.
+ * @param wrapper - Wrapper type name to match.
  * @returns Wrapped inner type text, or null when wrapper does not match.
  */
 export function unwrapTypeWrapper(
@@ -337,7 +337,7 @@ export function unwrapTypeWrapper(
 
 /**
  * Removes Rust doc comments from multiline snippets.
- * @param text Multiline Rust snippet.
+ * @param text - Multiline Rust snippet.
  * @returns Text with line doc comments removed.
  */
 export function stripDocCommentLines(text: string): string {
@@ -352,7 +352,7 @@ export function stripDocCommentLines(text: string): string {
 
 /**
  * Splits a member fragment into attributes and code body text.
- * @param segment One struct/enum member snippet.
+ * @param segment - One struct/enum member snippet.
  * @returns Attributes text and normalized body fragment.
  */
 export function stripAttrsAndDoc(segment: string): {

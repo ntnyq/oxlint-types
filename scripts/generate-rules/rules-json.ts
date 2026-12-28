@@ -3,7 +3,7 @@ import type { CanonicalRule, ParsedRules, RuleItem } from './types'
 
 /**
  * Parses `oxlint --rules -f json` output into normalized generator metadata.
- * @param input Raw JSON text from oxlint CLI output.
+ * @param input - Raw JSON text from oxlint CLI output.
  * @returns Parsed and normalized metadata used by code generation.
  */
 export function parseRulesJson(input: string): ParsedRules {

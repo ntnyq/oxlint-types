@@ -19,7 +19,7 @@ let rustTypeToTsImpl: RustTypeToTsFn = () => 'unknown'
 
 /**
  * Parses top-level Rust struct/enum definitions from source text.
- * @param source Rust source text.
+ * @param source - Rust source text.
  * @returns Map of definition name to parsed Rust declaration metadata.
  */
 export function parseRustDefinitions(
@@ -87,7 +87,7 @@ export function parseRustDefinitions(
 
 /**
  * Parses Rust `type Foo = Bar` aliases for later type resolution.
- * @param source Rust source text.
+ * @param source - Rust source text.
  * @returns Map of alias name to aliased Rust type text.
  */
 export function parseRustTypeAliases(source: string): Map<string, string> {
@@ -249,8 +249,8 @@ function resolveNamedType(
 
 /**
  * Converts a Rust type expression into a TypeScript type expression.
- * @param typeText Rust type expression.
- * @param ctx Shared conversion context with parsed definitions and cache.
+ * @param typeText - Rust type expression.
+ * @param ctx - Shared conversion context with parsed definitions and cache.
  * @returns Converted TypeScript type expression.
  */
 export function rustTypeToTs(typeText: string, ctx: RustTypeContext): string {
@@ -343,7 +343,7 @@ rustTypeToTsImpl = rustTypeToTs
 
 /**
  * Extracts the config type name from a `declare_oxc_lint!` macro call.
- * @param source Rust source text.
+ * @param source - Rust source text.
  * @returns Config type name, or null when not declared.
  */
 export function extractConfigTypeName(source: string): string | null {
@@ -359,8 +359,8 @@ export function extractConfigTypeName(source: string): string | null {
 
 /**
  * Parses TypeScript option type from one or more Rust source chunks.
- * @param mainSource Main rule Rust source text.
- * @param extraSources Additional sibling Rust source texts.
+ * @param mainSource - Main rule Rust source text.
+ * @param extraSources - Additional sibling Rust source texts.
  * @returns Parsed TypeScript option type, or `never` when unavailable.
  */
 export function parseRuleOptionsTypeFromRust(
