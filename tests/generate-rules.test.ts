@@ -77,7 +77,15 @@ it('reads previous option types from double-quoted and unquoted keys', () => {
 })
 
 it('keeps reading the committed generated option types', () => {
-  const previous = readExistingGeneratedOptionTypes()
+  // Git may check the generated files out with CRLF line endings on Windows.
+  const previous = Object.fromEntries(
+    Object.entries(readExistingGeneratedOptionTypes()).map(
+      ([ruleName, optionType]) => [
+        ruleName,
+        optionType.replaceAll('\r\n', '\n'),
+      ],
+    ),
+  )
 
   expect(previous['react/self-closing-comp']).toBe(`{
     component?: boolean
