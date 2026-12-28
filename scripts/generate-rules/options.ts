@@ -14,8 +14,8 @@ import type {
 
 /**
  * Applies post-parse fallback patches for unresolved or known malformed rules.
- * @param namespacedRuleName Fully-qualified rule name, e.g. plugin/rule.
- * @param optionType Parsed TypeScript option type string.
+ * @param namespacedRuleName - Fully-qualified rule name, e.g. plugin/rule.
+ * @param optionType - Parsed TypeScript option type string.
  * @returns Patched option type string used for generated output.
  */
 export function applyOptionTypeFallback(
@@ -31,7 +31,7 @@ export function applyOptionTypeFallback(
 
   return optionType.replaceAll(
     String.raw`"input[type=\\"?:`,
-    '"input[type=\\\"image\\\"]"?:',
+    String.raw`"input[type=\\"image\\"]"?:`,
   )
 }
 
@@ -138,8 +138,8 @@ function getParseStatusText(
 
 /**
  * Builds a map of rule name to TypeScript option type by parsing Rust sources.
- * @param parsed Parsed rule metadata from oxlint JSON output.
- * @param previousOptionsByRuleName Existing generated option map from previous run.
+ * @param parsed - Parsed rule metadata from oxlint JSON output.
+ * @param previousOptionsByRuleName - Existing generated option map from previous run.
  * @returns Map from rule aliases to generated TypeScript option type strings.
  */
 export async function buildRuleOptionsByRuleName(

@@ -57,19 +57,24 @@ export interface JsxA11yRuleOptionsByName {
   'jsx-a11y/anchor-is-valid': {
     validHrefs?: readonly string[]
   }
-  'jsx-a11y/aria-activedescendant-has-tabindex': unknown
-  'jsx-a11y/aria-props': unknown
-  'jsx-a11y/aria-proptypes': unknown
-  'jsx-a11y/aria-role': unknown
+  'jsx-a11y/aria-activedescendant-has-tabindex': never
+  'jsx-a11y/aria-props': never
+  'jsx-a11y/aria-proptypes': never
+  'jsx-a11y/aria-role': {
+    ignoreNonDOM?: boolean
+    allowedInvalidRoles?: readonly string[]
+  }
   'jsx-a11y/aria-unsupported-elements': never
-  'jsx-a11y/autocomplete-valid': unknown
-  'jsx-a11y/click-events-have-key-events': unknown
+  'jsx-a11y/autocomplete-valid': {
+    inputComponents?: unknown
+  }
+  'jsx-a11y/click-events-have-key-events': never
   'jsx-a11y/control-has-associated-label': unknown
   'jsx-a11y/heading-has-content': {
     components?: readonly string[]
   }
-  'jsx-a11y/html-has-lang': unknown
-  'jsx-a11y/iframe-has-title': unknown
+  'jsx-a11y/html-has-lang': never
+  'jsx-a11y/iframe-has-title': never
   'jsx-a11y/img-redundant-alt': {
     components?: readonly string[]
     words?: unknown
@@ -77,16 +82,30 @@ export interface JsxA11yRuleOptionsByName {
   'jsx-a11y/interactive-supports-focus': {
     tabbable?: readonly string[]
   }
-  'jsx-a11y/label-has-associated-control': unknown
+  'jsx-a11y/label-has-associated-control': {
+    depth?: number
+    assert?: 'htmlFor' | 'nesting' | 'both' | 'either'
+    labelComponents?: readonly string[]
+    labelAttributes?: readonly string[]
+    controlComponents?: readonly string[]
+  }
   'jsx-a11y/lang': never
-  'jsx-a11y/media-has-caption': unknown
-  'jsx-a11y/mouse-events-have-key-events': unknown
-  'jsx-a11y/no-access-key': unknown
-  'jsx-a11y/no-aria-hidden-on-focusable': unknown
+  'jsx-a11y/media-has-caption': {
+    audio?: readonly string[]
+    track?: unknown
+  }
+  'jsx-a11y/mouse-events-have-key-events': {
+    hoverInHandlers?: readonly string[]
+    hoverOutHandlers?: readonly string[]
+  }
+  'jsx-a11y/no-access-key': never
+  'jsx-a11y/no-aria-hidden-on-focusable': never
   'jsx-a11y/no-autofocus': {
     ignoreNonDOM?: boolean
   }
-  'jsx-a11y/no-distracting-elements': unknown
+  'jsx-a11y/no-distracting-elements': {
+    elements?: readonly ('Marquee' | 'Blink')[]
+  }
   'jsx-a11y/no-interactive-element-to-noninteractive-role': unknown
   'jsx-a11y/no-noninteractive-element-interactions': unknown
   'jsx-a11y/no-noninteractive-element-to-interactive-role': unknown
@@ -95,14 +114,14 @@ export interface JsxA11yRuleOptionsByName {
     roles?: readonly string[]
     allowExpressionValues?: boolean
   }
-  'jsx-a11y/no-redundant-roles': unknown
+  'jsx-a11y/no-redundant-roles': never
   'jsx-a11y/no-static-element-interactions': {
     handlers?: readonly string[]
     allowExpressionValues?: boolean
   }
   'jsx-a11y/prefer-tag-over-role': never
-  'jsx-a11y/role-has-required-aria-props': unknown
+  'jsx-a11y/role-has-required-aria-props': never
   'jsx-a11y/role-supports-aria-props': never
   'jsx-a11y/scope': never
-  'jsx-a11y/tabindex-no-positive': unknown
+  'jsx-a11y/tabindex-no-positive': never
 }

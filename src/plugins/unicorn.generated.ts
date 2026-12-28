@@ -146,32 +146,47 @@ export const UNICORN_RULE_NAMES = [
 export type UnicornRuleName = (typeof UNICORN_RULE_NAMES)[number]
 
 export interface UnicornRuleOptionsByName {
-  'unicorn/catch-error-name': unknown
+  'unicorn/catch-error-name': {
+    ignore?: readonly string[]
+    name?: string
+  }
   'unicorn/consistent-assert': never
-  'unicorn/consistent-date-clone': unknown
-  'unicorn/consistent-empty-array-spread': unknown
+  'unicorn/consistent-date-clone': never
+  'unicorn/consistent-empty-array-spread': never
   'unicorn/consistent-existence-index-check': never
   'unicorn/consistent-function-scoping': {
     checkArrowFunctions?: boolean
   }
-  'unicorn/consistent-template-literal-escape': unknown
+  'unicorn/consistent-template-literal-escape': never
   'unicorn/custom-error-definition': never
   'unicorn/empty-brace-spaces': never
-  'unicorn/error-message': unknown
-  'unicorn/escape-case': unknown
-  'unicorn/explicit-length-check': unknown
+  'unicorn/error-message': never
+  'unicorn/escape-case': never
+  'unicorn/explicit-length-check': {
+    'non-zero'?: 'greater-than' | 'not-equal'
+  }
   'unicorn/explicit-timer-delay': unknown
-  'unicorn/filename-case': unknown
+  'unicorn/filename-case': {
+    cases?: {
+      kebabCase?: boolean
+      camelCase?: boolean
+      snakeCase?: boolean
+      pascalCase?: boolean
+    }
+    case?: 'kebabCase' | 'camelCase' | 'snakeCase' | 'pascalCase'
+    ignore?: string
+    multipleFileExtensions?: boolean
+  }
   'unicorn/import-style': unknown
   'unicorn/max-nested-calls': unknown
-  'unicorn/new-for-builtins': unknown
+  'unicorn/new-for-builtins': never
   'unicorn/no-abusive-eslint-disable': never
   'unicorn/no-accessor-recursion': never
   'unicorn/no-anonymous-default-export': never
-  'unicorn/no-array-callback-reference': unknown
+  'unicorn/no-array-callback-reference': never
   'unicorn/no-array-fill-with-reference-type': unknown
-  'unicorn/no-array-for-each': unknown
-  'unicorn/no-array-method-this-argument': unknown
+  'unicorn/no-array-for-each': never
+  'unicorn/no-array-method-this-argument': never
   'unicorn/no-array-reduce': {
     allowSimpleOperations?: boolean
   }
@@ -181,58 +196,65 @@ export interface UnicornRuleOptionsByName {
   'unicorn/no-array-sort': {
     allowExpressionStatement?: boolean
   }
-  'unicorn/no-await-expression-member': unknown
-  'unicorn/no-await-in-promise-methods': unknown
+  'unicorn/no-await-expression-member': never
+  'unicorn/no-await-in-promise-methods': never
   'unicorn/no-confusing-array-with': unknown
   'unicorn/no-console-spaces': never
-  'unicorn/no-document-cookie': unknown
+  'unicorn/no-document-cookie': never
   'unicorn/no-empty-file': never
-  'unicorn/no-hex-escape': unknown
+  'unicorn/no-hex-escape': never
   'unicorn/no-immediate-mutation': never
   'unicorn/no-instanceof-array': never
-  'unicorn/no-instanceof-builtins': unknown
+  'unicorn/no-instanceof-builtins': {
+    include?: readonly string[]
+    exclude?: readonly string[]
+    useErrorIsError?: boolean
+    strategy?: 'strict' | 'loose'
+  }
   'unicorn/no-invalid-fetch-options': never
   'unicorn/no-invalid-remove-event-listener': never
   'unicorn/no-length-as-slice-end': never
   'unicorn/no-lonely-if': never
-  'unicorn/no-magic-array-flat-depth': unknown
+  'unicorn/no-magic-array-flat-depth': never
   'unicorn/no-negated-condition': never
   'unicorn/no-negation-in-equality-check': never
   'unicorn/no-nested-ternary': never
-  'unicorn/no-new-array': unknown
+  'unicorn/no-new-array': never
   'unicorn/no-new-buffer': never
-  'unicorn/no-null': unknown
-  'unicorn/no-object-as-default-parameter': unknown
+  'unicorn/no-null': {
+    checkStrictEquality?: boolean
+  }
+  'unicorn/no-object-as-default-parameter': never
   'unicorn/no-process-exit': never
-  'unicorn/no-single-promise-in-promise-methods': unknown
+  'unicorn/no-single-promise-in-promise-methods': never
   'unicorn/no-static-only-class': never
   'unicorn/no-thenable': never
   'unicorn/no-this-assignment': never
   'unicorn/no-typeof-undefined': {
     checkGlobalVariables?: boolean
   }
-  'unicorn/no-unnecessary-array-flat-depth': unknown
-  'unicorn/no-unnecessary-array-splice-count': unknown
+  'unicorn/no-unnecessary-array-flat-depth': never
+  'unicorn/no-unnecessary-array-splice-count': never
   'unicorn/no-unnecessary-await': never
-  'unicorn/no-unnecessary-slice-end': unknown
+  'unicorn/no-unnecessary-slice-end': never
   'unicorn/no-unreadable-array-destructuring': never
   'unicorn/no-unreadable-iife': never
   'unicorn/no-useless-collection-argument': never
   'unicorn/no-useless-error-capture-stack-trace': never
   'unicorn/no-useless-fallback-in-spread': never
   'unicorn/no-useless-iterator-to-array': never
-  'unicorn/no-useless-length-check': unknown
+  'unicorn/no-useless-length-check': never
   'unicorn/no-useless-promise-resolve-reject': {
     allowReject?: boolean
   }
-  'unicorn/no-useless-spread': unknown
+  'unicorn/no-useless-spread': never
   'unicorn/no-useless-switch-case': never
   'unicorn/no-useless-undefined': {
     checkArguments?: boolean
     checkArrowFunctionBody?: boolean
   }
-  'unicorn/no-zero-fractions': unknown
-  'unicorn/number-literal-case': unknown
+  'unicorn/no-zero-fractions': never
+  'unicorn/number-literal-case': never
   'unicorn/numeric-separators-style': {
     onlyIfContainsSeparator?: boolean
     hexadecimal?: {
@@ -253,43 +275,51 @@ export interface UnicornRuleOptionsByName {
     }
   }
   'unicorn/prefer-add-event-listener': never
-  'unicorn/prefer-array-find': unknown
-  'unicorn/prefer-array-flat': unknown
+  'unicorn/prefer-array-find': never
+  'unicorn/prefer-array-flat': never
   'unicorn/prefer-array-flat-map': never
-  'unicorn/prefer-array-index-of': unknown
+  'unicorn/prefer-array-index-of': never
   'unicorn/prefer-array-some': never
-  'unicorn/prefer-at': unknown
-  'unicorn/prefer-bigint-literals': unknown
-  'unicorn/prefer-blob-reading-methods': unknown
+  'unicorn/prefer-at': {
+    checkAllIndexAccess?: boolean
+    getLastElementFunctions?: readonly string[]
+  }
+  'unicorn/prefer-bigint-literals': never
+  'unicorn/prefer-blob-reading-methods': never
   'unicorn/prefer-class-fields': never
   'unicorn/prefer-classlist-toggle': never
   'unicorn/prefer-code-point': never
   'unicorn/prefer-date-now': never
   'unicorn/prefer-default-parameters': never
-  'unicorn/prefer-dom-node-append': unknown
+  'unicorn/prefer-dom-node-append': never
   'unicorn/prefer-dom-node-dataset': never
-  'unicorn/prefer-dom-node-remove': unknown
-  'unicorn/prefer-dom-node-text-content': unknown
-  'unicorn/prefer-event-target': unknown
+  'unicorn/prefer-dom-node-remove': never
+  'unicorn/prefer-dom-node-text-content': never
+  'unicorn/prefer-event-target': never
   'unicorn/prefer-export-from': unknown
-  'unicorn/prefer-global-this': unknown
+  'unicorn/prefer-global-this': never
   'unicorn/prefer-import-meta-properties': never
   'unicorn/prefer-includes': never
   'unicorn/prefer-keyboard-event-key': never
-  'unicorn/prefer-logical-operator-over-ternary': unknown
+  'unicorn/prefer-logical-operator-over-ternary': never
   'unicorn/prefer-math-min-max': never
-  'unicorn/prefer-math-trunc': unknown
+  'unicorn/prefer-math-trunc': never
   'unicorn/prefer-modern-dom-apis': never
   'unicorn/prefer-modern-math-apis': never
-  'unicorn/prefer-module': unknown
-  'unicorn/prefer-native-coercion-functions': unknown
-  'unicorn/prefer-negative-index': unknown
-  'unicorn/prefer-node-protocol': unknown
+  'unicorn/prefer-module': never
+  'unicorn/prefer-native-coercion-functions': never
+  'unicorn/prefer-negative-index': never
+  'unicorn/prefer-node-protocol': never
   'unicorn/prefer-number-coercion': unknown
-  'unicorn/prefer-number-properties': unknown
-  'unicorn/prefer-object-from-entries': unknown
+  'unicorn/prefer-number-properties': {
+    checkInfinity?: boolean
+    checkNaN?: boolean
+  }
+  'unicorn/prefer-object-from-entries': {
+    functions?: readonly string[]
+  }
   'unicorn/prefer-optional-catch-binding': never
-  'unicorn/prefer-prototype-methods': unknown
+  'unicorn/prefer-prototype-methods': never
   'unicorn/prefer-query-selector': never
   'unicorn/prefer-reflect-apply': never
   'unicorn/prefer-regexp-test': never
@@ -298,22 +328,24 @@ export interface UnicornRuleOptionsByName {
   'unicorn/prefer-set-size': never
   'unicorn/prefer-single-call': unknown
   'unicorn/prefer-spread': never
-  'unicorn/prefer-string-raw': unknown
+  'unicorn/prefer-string-raw': never
   'unicorn/prefer-string-replace-all': never
   'unicorn/prefer-string-slice': never
   'unicorn/prefer-string-starts-ends-with': never
-  'unicorn/prefer-string-trim-start-end': unknown
-  'unicorn/prefer-structured-clone': unknown
-  'unicorn/prefer-ternary': unknown
-  'unicorn/prefer-top-level-await': unknown
+  'unicorn/prefer-string-trim-start-end': never
+  'unicorn/prefer-structured-clone': {
+    functions?: readonly string[]
+  }
+  'unicorn/prefer-ternary': 'always' | 'only-single-line'
+  'unicorn/prefer-top-level-await': never
   'unicorn/prefer-type-error': never
-  'unicorn/relative-url-style': unknown
+  'unicorn/relative-url-style': 'never' | 'always'
   'unicorn/require-array-join-separator': never
   'unicorn/require-module-attributes': never
   'unicorn/require-module-specifiers': never
   'unicorn/require-number-to-fixed-digits-argument': never
-  'unicorn/require-post-message-target-origin': unknown
-  'unicorn/switch-case-braces': unknown
+  'unicorn/require-post-message-target-origin': never
+  'unicorn/switch-case-braces': 'always' | 'avoid'
   'unicorn/switch-case-break-position': never
   'unicorn/text-encoding-identifier-case': {
     withDash?: boolean

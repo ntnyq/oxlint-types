@@ -42,7 +42,7 @@ export type ImportRuleName = (typeof IMPORT_RULE_NAMES)[number]
 
 export interface ImportRuleOptionsByName {
   'import/consistent-type-specifier-style': 'prefer-top-level' | 'prefer-inline'
-  'import/default': unknown
+  'import/default': never
   'import/export': never
   'import/exports-last': never
   'import/extensions': {
@@ -57,9 +57,14 @@ export interface ImportRuleOptionsByName {
   }
   'import/first': 'absolute-first' | 'disable-absolute-first'
   'import/group-exports': never
-  'import/max-dependencies': unknown
+  'import/max-dependencies': {
+    max?: number
+    ignoreTypeImports?: boolean
+  }
   'import/named': never
-  'import/namespace': unknown
+  'import/namespace': {
+    allowComputed?: boolean
+  }
   'import/newline-after-import': unknown
   'import/no-absolute-path': {
     esmodule?: boolean
@@ -67,9 +72,27 @@ export interface ImportRuleOptionsByName {
     amd?: boolean
   }
   'import/no-amd': never
-  'import/no-anonymous-default-export': unknown
-  'import/no-commonjs': unknown
-  'import/no-cycle': unknown
+  'import/no-anonymous-default-export': {
+    allowArray?: boolean
+    allowArrowFunction?: boolean
+    allowAnonymousClass?: boolean
+    allowAnonymousFunction?: boolean
+    allowCallExpression?: boolean
+    allowNew?: boolean
+    allowLiteral?: boolean
+    allowObject?: boolean
+  }
+  'import/no-commonjs': {
+    allowPrimitiveModules?: boolean
+    allowRequire?: boolean
+    allowConditionalRequire?: boolean
+  }
+  'import/no-cycle': {
+    maxDepth?: number
+    ignoreTypes?: boolean
+    ignoreExternal?: boolean
+    allowUnsafeDynamicCyclicDependency?: boolean
+  }
   'import/no-default-export': never
   'import/no-duplicates': {
     preferInline?: boolean
@@ -78,17 +101,23 @@ export interface ImportRuleOptionsByName {
   'import/no-dynamic-require': {
     esmodule?: boolean
   }
-  'import/no-empty-named-blocks': unknown
+  'import/no-empty-named-blocks': never
   'import/no-mutable-exports': never
   'import/no-named-as-default': never
-  'import/no-named-as-default-member': unknown
+  'import/no-named-as-default-member': never
   'import/no-named-default': never
   'import/no-named-export': never
-  'import/no-namespace': unknown
-  'import/no-nodejs-modules': unknown
-  'import/no-relative-parent-imports': unknown
-  'import/no-self-import': unknown
-  'import/no-unassigned-import': unknown
+  'import/no-namespace': {
+    ignore?: readonly string[]
+  }
+  'import/no-nodejs-modules': {
+    allow?: unknown
+  }
+  'import/no-relative-parent-imports': never
+  'import/no-self-import': never
+  'import/no-unassigned-import': {
+    allow?: readonly string[]
+  }
   'import/no-webpack-loader-syntax': never
   'import/prefer-default-export': {
     target?: 'single' | 'any'

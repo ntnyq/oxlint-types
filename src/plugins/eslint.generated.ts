@@ -212,7 +212,7 @@ export interface EslintRuleOptionsByName {
       requireReturnForObjectLiteral?: boolean
     },
   ]
-  'eslint/block-scoped-var': unknown
+  'eslint/block-scoped-var': never
   'eslint/capitalized-comments': readonly [
     'Always' | 'Never',
     {
@@ -242,7 +242,10 @@ export interface EslintRuleOptionsByName {
     ignoreOverrideMethods?: boolean
     ignoreClassesWithImplements?: 'all' | 'public-fields'
   }
-  'eslint/complexity': unknown
+  'eslint/complexity': {
+    max?: number
+    variant?: 'classic' | 'modified'
+  }
   'eslint/constructor-super': never
   'eslint/curly': readonly [
     'all' | 'multi' | 'multi-line' | 'multi-or-nest',
@@ -273,8 +276,19 @@ export interface EslintRuleOptionsByName {
       generators?: 'always' | 'as-needed' | 'never'
     },
   ]
-  'eslint/func-style': unknown
-  'eslint/getter-return': unknown
+  'eslint/func-style': readonly [
+    'expression' | 'declaration',
+    {
+      allowArrowFunctions?: boolean
+      allowTypeAnnotation?: boolean
+      overrides?: {
+        namedExports?: 'ignore' | 'expression' | 'declaration'
+      }
+    },
+  ]
+  'eslint/getter-return': {
+    allowImplicit?: boolean
+  }
   'eslint/grouped-accessor-pairs': readonly [
     'anyOrder' | 'getBeforeSet' | 'setBeforeGet',
     {
@@ -283,16 +297,31 @@ export interface EslintRuleOptionsByName {
   ]
   'eslint/guard-for-in': never
   'eslint/id-denylist': unknown
-  'eslint/id-length': unknown
+  'eslint/id-length': {
+    exceptionPatterns?: readonly string[]
+    exceptions?: readonly string[]
+    max?: number
+    min?: number
+    checkGeneric?: boolean
+    properties?: 'Always' | 'Never'
+  }
   'eslint/id-match': unknown
-  'eslint/init-declarations': unknown
+  'eslint/init-declarations': readonly [
+    'always' | 'never',
+    {
+      ignoreForLoopInit?: boolean
+    },
+  ]
   'eslint/logical-assignment-operators': readonly [
     'always' | 'never',
     {
       enforceForIfStatements?: boolean
     },
   ]
-  'eslint/max-classes-per-file': unknown
+  'eslint/max-classes-per-file': {
+    max?: number
+    ignoreExpressions?: boolean
+  }
   'eslint/max-depth': {
     max?: number
   }
@@ -310,58 +339,110 @@ export interface EslintRuleOptionsByName {
   'eslint/max-nested-callbacks': {
     max?: number
   }
-  'eslint/max-params': unknown
-  'eslint/max-statements': unknown
-  'eslint/new-cap': unknown
+  'eslint/max-params': {
+    max?: number
+    countThis?: 'always' | 'never' | 'except-void'
+    countVoidThis?: boolean
+  }
+  'eslint/max-statements': {
+    max?: number
+    ignoreTopLevelFunctions?: boolean
+  }
+  'eslint/new-cap': {
+    newIsCap?: boolean
+    capIsNew?: boolean
+    newIsCapExceptions?: readonly string[]
+    newIsCapExceptionPattern?: string
+    capIsNewExceptions?: readonly string[]
+    capIsNewExceptionPattern?: string
+    properties?: boolean
+  }
   'eslint/no-alert': never
   'eslint/no-array-constructor': never
   'eslint/no-async-promise-executor': never
-  'eslint/no-await-in-loop': unknown
-  'eslint/no-bitwise': unknown
+  'eslint/no-await-in-loop': never
+  'eslint/no-bitwise': {
+    allow?: readonly string[]
+    int32Hint?: boolean
+  }
   'eslint/no-caller': never
   'eslint/no-case-declarations': never
-  'eslint/no-class-assign': unknown
-  'eslint/no-compare-neg-zero': unknown
+  'eslint/no-class-assign': never
+  'eslint/no-compare-neg-zero': never
   'eslint/no-cond-assign': 'except-parens' | 'always'
-  'eslint/no-console': unknown
-  'eslint/no-const-assign': unknown
+  'eslint/no-console': {
+    allow?: readonly string[]
+  }
+  'eslint/no-const-assign': never
   'eslint/no-constant-binary-expression': never
-  'eslint/no-constant-condition': unknown
+  'eslint/no-constant-condition': {
+    checkLoops?: 'all' | 'allExceptWhileTrue' | 'none'
+  }
   'eslint/no-constructor-return': never
-  'eslint/no-continue': unknown
+  'eslint/no-continue': never
   'eslint/no-control-regex': never
-  'eslint/no-debugger': unknown
+  'eslint/no-debugger': never
   'eslint/no-delete-var': never
   'eslint/no-div-regex': never
   'eslint/no-dupe-class-members': never
-  'eslint/no-dupe-else-if': unknown
+  'eslint/no-dupe-else-if': never
   'eslint/no-dupe-keys': never
   'eslint/no-duplicate-case': never
-  'eslint/no-duplicate-imports': unknown
-  'eslint/no-else-return': unknown
+  'eslint/no-duplicate-imports': {
+    includeExports?: boolean
+    allowSeparateTypeImports?: boolean
+  }
+  'eslint/no-else-return': {
+    allowElseIf?: boolean
+  }
   'eslint/no-empty': {
     allowEmptyCatch?: boolean
   }
   'eslint/no-empty-character-class': never
-  'eslint/no-empty-function': unknown
-  'eslint/no-empty-pattern': unknown
+  'eslint/no-empty-function': {
+    allow?: readonly (
+      | 'functions'
+      | 'arrowFunctions'
+      | 'generatorFunctions'
+      | 'methods'
+      | 'generatorMethods'
+      | 'getters'
+      | 'setters'
+      | 'constructors'
+      | 'asyncFunctions'
+      | 'asyncMethods'
+      | 'privateConstructors'
+      | 'protectedConstructors'
+      | 'decoratedFunctions'
+      | 'overrideMethods'
+    )[]
+  }
+  'eslint/no-empty-pattern': {
+    allowObjectPatternsAsParameters?: boolean
+  }
   'eslint/no-empty-static-block': never
-  'eslint/no-eq-null': unknown
+  'eslint/no-eq-null': never
   'eslint/no-eval': {
     allowIndirect?: boolean
   }
-  'eslint/no-ex-assign': unknown
-  'eslint/no-extend-native': unknown
-  'eslint/no-extra-bind': unknown
-  'eslint/no-extra-boolean-cast': unknown
-  'eslint/no-extra-label': unknown
+  'eslint/no-ex-assign': never
+  'eslint/no-extend-native': {
+    exceptions?: readonly string[]
+  }
+  'eslint/no-extra-bind': never
+  'eslint/no-extra-boolean-cast': {
+    enforceForInnerExpressions?: boolean
+  }
+  'eslint/no-extra-label': never
   'eslint/no-fallthrough': {
     commentPattern?: string
     allowEmptyCase?: boolean
     reportUnusedFallthroughComment?: boolean
   }
-  'eslint/no-func-assign': unknown
-  'eslint/no-global-assign': unknown
+  'eslint/no-func-assign': never
+  'eslint/no-global-assign': {
+    exceptions?: readonly string[]
+  }
   'eslint/no-implicit-coercion': {
     boolean?: boolean
     number?: boolean
@@ -371,7 +452,7 @@ export interface EslintRuleOptionsByName {
   }
   'eslint/no-implicit-globals': unknown
   'eslint/no-implied-eval': unknown
-  'eslint/no-import-assign': unknown
+  'eslint/no-import-assign': never
   'eslint/no-inline-comments': {
     ignorePattern?: string
   }
@@ -381,7 +462,9 @@ export interface EslintRuleOptionsByName {
       blockScopedFunctions?: 'Allow' | 'Disallow'
     },
   ]
-  'eslint/no-invalid-regexp': unknown
+  'eslint/no-invalid-regexp': {
+    allowConstructorFlags?: readonly unknown[]
+  }
   'eslint/no-irregular-whitespace': {
     skipStrings?: boolean
     skipComments?: boolean
@@ -389,44 +472,73 @@ export interface EslintRuleOptionsByName {
     skipTemplates?: boolean
     skipJSXText?: boolean
   }
-  'eslint/no-iterator': unknown
-  'eslint/no-label-var': unknown
-  'eslint/no-labels': unknown
+  'eslint/no-iterator': never
+  'eslint/no-label-var': never
+  'eslint/no-labels': {
+    allowLoop?: boolean
+    allowSwitch?: boolean
+  }
   'eslint/no-lone-blocks': never
   'eslint/no-lonely-if': never
   'eslint/no-loop-func': never
   'eslint/no-loss-of-precision': never
-  'eslint/no-magic-numbers': unknown
+  'eslint/no-magic-numbers': {
+    ignore?: readonly unknown[]
+    ignoreArrayIndexes?: boolean
+    ignoreDefaultValues?: boolean
+    ignoreClassFieldInitialValues?: boolean
+    enforceConst?: boolean
+    detectObjects?: boolean
+    ignoreEnums?: boolean
+    ignoreNumericLiteralTypes?: boolean
+    ignoreReadonlyClassProperties?: boolean
+    ignoreTypeIndexes?: boolean
+  }
   'eslint/no-misleading-character-class': {
     allowEscape?: boolean
   }
   'eslint/no-multi-assign': {
     ignoreNonDeclaration?: boolean
   }
-  'eslint/no-multi-str': unknown
-  'eslint/no-negated-condition': unknown
-  'eslint/no-nested-ternary': unknown
+  'eslint/no-multi-str': never
+  'eslint/no-negated-condition': never
+  'eslint/no-nested-ternary': never
   'eslint/no-new': never
   'eslint/no-new-func': never
-  'eslint/no-new-native-nonconstructor': unknown
+  'eslint/no-new-native-nonconstructor': never
   'eslint/no-new-wrappers': never
-  'eslint/no-nonoctal-decimal-escape': unknown
-  'eslint/no-obj-calls': unknown
-  'eslint/no-object-constructor': unknown
+  'eslint/no-nonoctal-decimal-escape': never
+  'eslint/no-obj-calls': never
+  'eslint/no-object-constructor': never
   'eslint/no-param-reassign': {
     props?: boolean
     ignorePropertyModificationsFor?: unknown
     ignorePropertyModificationsForRegex?: readonly string[]
   }
-  'eslint/no-plusplus': unknown
+  'eslint/no-plusplus': {
+    allowForLoopAfterthoughts?: boolean
+  }
   'eslint/no-promise-executor-return': {
     allowVoid?: boolean
   }
   'eslint/no-proto': never
-  'eslint/no-prototype-builtins': unknown
-  'eslint/no-redeclare': unknown
-  'eslint/no-regex-spaces': unknown
-  'eslint/no-restricted-exports': unknown
+  'eslint/no-prototype-builtins': never
+  'eslint/no-redeclare': {
+    builtinGlobals?: boolean
+  }
+  'eslint/no-regex-spaces': never
+  'eslint/no-restricted-exports': {
+    restrictedNamedExports?: unknown
+    restrictedNamedExportsPattern?: string
+    restrictDefaultExports?: {
+      defaultFrom?: boolean
+      direct?: boolean
+      named?: boolean
+      namedFrom?: boolean
+      namespaceFrom?: boolean
+    }
+    hasDefaultRestrictedNamedExport?: boolean
+  }
   'eslint/no-restricted-globals': {
     restrictedGlobals?: unknown
   }
@@ -438,14 +550,16 @@ export interface EslintRuleOptionsByName {
     allowObjects?: readonly string[]
     allowProperties?: readonly string[]
   }[]
-  'eslint/no-return-assign': unknown
+  'eslint/no-return-assign': 'always' | 'except-parens'
   'eslint/no-script-url': never
-  'eslint/no-self-assign': unknown
+  'eslint/no-self-assign': {
+    props?: boolean
+  }
   'eslint/no-self-compare': never
   'eslint/no-sequences': {
     allowInParentheses?: boolean
   }
-  'eslint/no-setter-return': unknown
+  'eslint/no-setter-return': never
   'eslint/no-shadow': {
     hoist?: 'all' | 'functions' | 'functions-and-types' | 'never' | 'types'
     allow?: readonly string[]
@@ -459,11 +573,13 @@ export interface EslintRuleOptionsByName {
   }
   'eslint/no-sparse-arrays': never
   'eslint/no-template-curly-in-string': never
-  'eslint/no-ternary': unknown
+  'eslint/no-ternary': never
   'eslint/no-this-before-super': never
   'eslint/no-throw-literal': never
   'eslint/no-unassigned-vars': never
-  'eslint/no-undef': unknown
+  'eslint/no-undef': {
+    typeof?: boolean
+  }
   'eslint/no-undefined': never
   'eslint/no-underscore-dangle': {
     allowAfterSuper?: boolean
@@ -478,11 +594,15 @@ export interface EslintRuleOptionsByName {
   }
   'eslint/no-unexpected-multiline': never
   'eslint/no-unmodified-loop-condition': never
-  'eslint/no-unneeded-ternary': unknown
-  'eslint/no-unreachable': unknown
+  'eslint/no-unneeded-ternary': {
+    defaultAssignment?: boolean
+  }
+  'eslint/no-unreachable': never
   'eslint/no-unreachable-loop': unknown
-  'eslint/no-unsafe-finally': unknown
-  'eslint/no-unsafe-negation': unknown
+  'eslint/no-unsafe-finally': never
+  'eslint/no-unsafe-negation': {
+    enforceForOrderingRelations?: boolean
+  }
   'eslint/no-unsafe-optional-chaining': {
     disallowArithmeticOperators?: boolean
   }
@@ -522,55 +642,104 @@ export interface EslintRuleOptionsByName {
     variables?: boolean
   }
   'eslint/no-useless-assignment': never
-  'eslint/no-useless-backreference': unknown
+  'eslint/no-useless-backreference': never
   'eslint/no-useless-call': never
   'eslint/no-useless-catch': never
-  'eslint/no-useless-computed-key': unknown
+  'eslint/no-useless-computed-key': {
+    enforceForClassMembers?: boolean
+  }
   'eslint/no-useless-concat': never
-  'eslint/no-useless-constructor': unknown
+  'eslint/no-useless-constructor': never
   'eslint/no-useless-escape': {
     allowRegexCharacters?: readonly unknown[]
   }
-  'eslint/no-useless-rename': unknown
+  'eslint/no-useless-rename': {
+    ignoreDestructuring?: boolean
+    ignoreImport?: boolean
+    ignoreExport?: boolean
+  }
   'eslint/no-useless-return': never
-  'eslint/no-var': unknown
+  'eslint/no-var': never
   'eslint/no-void': {
     allowAsStatement?: boolean
   }
   'eslint/no-warning-comments': unknown
   'eslint/no-with': never
-  'eslint/object-shorthand': unknown
+  'eslint/object-shorthand': readonly [
+    (
+      | 'always'
+      | 'methods'
+      | 'properties'
+      | 'consistent'
+      | 'consistent-as-needed'
+      | 'never'
+    ),
+    {
+      avoidQuotes?: boolean
+      ignoreConstructors?: boolean
+      avoidExplicitReturnArrows?: boolean
+      methodsIgnorePattern?: string
+    },
+  ]
   'eslint/one-var': unknown
-  'eslint/operator-assignment': unknown
+  'eslint/operator-assignment': 'always' | 'never'
   'eslint/prefer-arrow-callback': unknown
   'eslint/prefer-const': {
     destructuring?: 'any' | 'all'
     ignoreReadBeforeAssign?: boolean
   }
-  'eslint/prefer-destructuring': unknown
+  'eslint/prefer-destructuring': {
+    VariableDeclarator?: {
+      array?: boolean
+      object?: boolean
+    }
+    AssignmentExpression?: {
+      array?: boolean
+      object?: boolean
+    }
+    enforceForRenamedProperties?: boolean
+  }
   'eslint/prefer-exponentiation-operator': never
   'eslint/prefer-named-capture-group': unknown
-  'eslint/prefer-numeric-literals': unknown
+  'eslint/prefer-numeric-literals': never
   'eslint/prefer-object-has-own': never
-  'eslint/prefer-object-spread': unknown
+  'eslint/prefer-object-spread': never
   'eslint/prefer-promise-reject-errors': {
     allowEmptyReject?: boolean
   }
   'eslint/prefer-regex-literals': unknown
-  'eslint/prefer-rest-params': unknown
-  'eslint/prefer-spread': unknown
-  'eslint/prefer-template': unknown
-  'eslint/preserve-caught-error': unknown
+  'eslint/prefer-rest-params': never
+  'eslint/prefer-spread': never
+  'eslint/prefer-template': never
+  'eslint/preserve-caught-error': {
+    requireCatchParameter?: boolean
+  }
   'eslint/radix': 'always' | 'as-needed'
-  'eslint/require-await': unknown
+  'eslint/require-await': never
   'eslint/require-unicode-regexp': {
     requireFlag?: 'u' | 'v'
   }
   'eslint/require-yield': never
-  'eslint/sort-imports': unknown
-  'eslint/sort-keys': unknown
-  'eslint/sort-vars': unknown
-  'eslint/symbol-description': unknown
+  'eslint/sort-imports': {
+    ignoreCase?: boolean
+    ignoreDeclarationSort?: boolean
+    ignoreMemberSort?: boolean
+    allowSeparatedGroups?: boolean
+    memberSyntaxSortOrder?: readonly ('None' | 'All' | 'Multiple' | 'Single')[]
+  }
+  'eslint/sort-keys': readonly [
+    'Desc' | 'Asc',
+    {
+      caseSensitive?: boolean
+      natural?: boolean
+      minKeys?: number
+      allowLineSeparatedGroups?: boolean
+    },
+  ]
+  'eslint/sort-vars': {
+    ignoreCase?: boolean
+  }
+  'eslint/symbol-description': never
   'eslint/unicode-bom': 'always' | 'never'
   'eslint/use-isnan': {
     enforceForSwitchCase?: boolean
@@ -579,6 +748,12 @@ export interface EslintRuleOptionsByName {
   'eslint/valid-typeof': {
     requireStringLiterals?: boolean
   }
-  'eslint/vars-on-top': unknown
-  'eslint/yoda': unknown
+  'eslint/vars-on-top': never
+  'eslint/yoda': readonly [
+    'never' | 'always',
+    {
+      exceptRange?: boolean
+      onlyEquality?: boolean
+    },
+  ]
 }

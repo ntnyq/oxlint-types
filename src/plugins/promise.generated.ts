@@ -24,27 +24,40 @@ export const PROMISE_RULE_NAMES = [
 export type PromiseRuleName = (typeof PROMISE_RULE_NAMES)[number]
 
 export interface PromiseRuleOptionsByName {
-  'promise/always-return': unknown
+  'promise/always-return': {
+    ignoreLastCallback?: boolean
+    ignoreAssignmentVariable?: unknown
+  }
   'promise/avoid-new': never
   'promise/catch-or-return': {
     allowFinally?: boolean
     allowThen?: boolean
     terminationMethod?: readonly string[]
   }
-  'promise/no-callback-in-promise': unknown
-  'promise/no-multiple-resolved': unknown
-  'promise/no-nesting': unknown
-  'promise/no-new-statics': unknown
+  'promise/no-callback-in-promise': {
+    callbacks?: readonly string[]
+    exceptions?: readonly string[]
+    timeoutsErr?: boolean
+  }
+  'promise/no-multiple-resolved': never
+  'promise/no-nesting': never
+  'promise/no-new-statics': never
   'promise/no-promise-in-callback': never
-  'promise/no-return-in-finally': unknown
-  'promise/no-return-wrap': unknown
+  'promise/no-return-in-finally': never
+  'promise/no-return-wrap': {
+    allowReject?: boolean
+  }
   'promise/param-names': {
     resolvePattern?: string
     rejectPattern?: string
   }
-  'promise/prefer-await-to-callbacks': unknown
-  'promise/prefer-await-to-then': unknown
-  'promise/prefer-catch': unknown
-  'promise/spec-only': unknown
+  'promise/prefer-await-to-callbacks': never
+  'promise/prefer-await-to-then': {
+    strict?: boolean
+  }
+  'promise/prefer-catch': never
+  'promise/spec-only': {
+    allowedMethods?: unknown
+  }
   'promise/valid-params': never
 }

@@ -22,11 +22,11 @@ export interface NodeRuleOptionsByName {
   'node/callback-return': unknown
   'node/exports-style': unknown
   'node/global-require': never
-  'node/handle-callback-err': unknown
+  'node/handle-callback-err': string
   'node/no-exports-assign': never
   'node/no-mixed-requires': unknown
-  'node/no-new-require': unknown
-  'node/no-path-concat': unknown
+  'node/no-new-require': never
+  'node/no-path-concat': never
   'node/no-process-env': {
     allowedVariables?: unknown
   }

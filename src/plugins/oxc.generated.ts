@@ -35,28 +35,30 @@ export const OXC_RULE_NAMES = [
 export type OxcRuleName = (typeof OXC_RULE_NAMES)[number]
 
 export interface OxcRuleOptionsByName {
-  'oxc/approx-constant': unknown
+  'oxc/approx-constant': never
   'oxc/bad-array-method-on-arguments': never
   'oxc/bad-bitwise-operator': never
-  'oxc/bad-char-at-comparison': unknown
-  'oxc/bad-comparison-sequence': unknown
+  'oxc/bad-char-at-comparison': never
+  'oxc/bad-comparison-sequence': never
   'oxc/bad-match-all-arg': unknown
   'oxc/bad-min-max-func': never
   'oxc/bad-object-literal-comparison': never
   'oxc/bad-replace-all-arg': never
-  'oxc/branches-sharing-code': unknown
+  'oxc/branches-sharing-code': never
   'oxc/const-comparisons': never
-  'oxc/double-comparisons': unknown
-  'oxc/erasing-op': unknown
+  'oxc/double-comparisons': never
+  'oxc/erasing-op': never
   'oxc/misrefactored-assign-op': never
-  'oxc/missing-throw': unknown
-  'oxc/no-accumulating-spread': unknown
-  'oxc/no-async-await': unknown
-  'oxc/no-async-endpoint-handlers': unknown
+  'oxc/missing-throw': never
+  'oxc/no-accumulating-spread': never
+  'oxc/no-async-await': never
+  'oxc/no-async-endpoint-handlers': {
+    allowedNames?: readonly string[]
+  }
   'oxc/no-barrel-file': {
     threshold?: number
   }
-  'oxc/no-const-enum': unknown
+  'oxc/no-const-enum': never
   'oxc/no-map-spread': {
     ignoreRereads?: boolean
     ignoreArgs?: boolean
@@ -69,7 +71,7 @@ export interface OxcRuleOptionsByName {
     objectRestMessage?: string
   }
   'oxc/no-this-in-exported-function': never
-  'oxc/number-arg-out-of-range': unknown
+  'oxc/number-arg-out-of-range': never
   'oxc/only-used-in-recursion': never
-  'oxc/uninvoked-array-callback': unknown
+  'oxc/uninvoked-array-callback': never
 }

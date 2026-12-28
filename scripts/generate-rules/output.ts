@@ -10,8 +10,8 @@ import type { ParsedRules } from './types'
 
 /**
  * Formats an exported readonly string tuple constant.
- * @param name Constant name to emit.
- * @param values Tuple values to include.
+ * @param name - Constant name to emit.
+ * @param values - Tuple values to include.
  * @returns TypeScript source for one exported readonly tuple constant.
  */
 export function toTsArray(name: string, values: string[]): string {
@@ -21,9 +21,9 @@ export function toTsArray(name: string, values: string[]): string {
 
 /**
  * Builds one plugin-level generated TypeScript output file content.
- * @param pluginName Public plugin id.
- * @param pluginRules Sorted rule names for the plugin.
- * @param optionsByRuleName Map of namespaced rule name to option type.
+ * @param pluginName - Public plugin id.
+ * @param pluginRules - Sorted rule names for the plugin.
+ * @param optionsByRuleName - Map of namespaced rule name to option type.
  * @returns Complete TypeScript file content for one plugin.
  */
 export function buildPluginGeneratedFileContent(
@@ -62,8 +62,8 @@ ${optionsBody}
 
 /**
  * Builds the aggregate plugin index file content.
- * @param parsed Parsed normalized rule metadata.
- * @param optionsByRuleName Map of namespaced rule name to option type.
+ * @param parsed - Parsed normalized rule metadata.
+ * @param optionsByRuleName - Map of namespaced rule name to option type.
  * @returns Complete TypeScript index content for all generated plugins.
  */
 export function buildPluginsIndexFileContent(
@@ -164,8 +164,8 @@ export type {
 
 /**
  * Writes all generated plugin and index files to disk.
- * @param parsed Parsed normalized rule metadata.
- * @param optionsByRuleName Map of namespaced rule name to option type.
+ * @param parsed - Parsed normalized rule metadata.
+ * @param optionsByRuleName - Map of namespaced rule name to option type.
  * @returns Nothing.
  */
 export function writePluginFiles(
@@ -212,17 +212,20 @@ export function writePluginFiles(
 /**
  * Reads option type entries from existing generated plugin files.
  * Used to prevent overwriting previously known types with `unknown`.
+ * @param pluginsDir - Directory containing the generated plugin files.
  * @returns Map of rule name to option type extracted from generated files.
  */
-export function readExistingGeneratedOptionTypes(): Record<string, string> {
-  if (!fs.existsSync(PLUGINS_DIR)) {
+export function readExistingGeneratedOptionTypes(
+  pluginsDir: string = PLUGINS_DIR,
+): Record<string, string> {
+  if (!fs.existsSync(pluginsDir)) {
     return {}
   }
 
   const files = fs
-    .readdirSync(PLUGINS_DIR, { withFileTypes: true })
+    .readdirSync(pluginsDir, { withFileTypes: true })
     .filter(entry => entry.isFile() && entry.name.endsWith('.generated.ts'))
-    .map(entry => path.join(PLUGINS_DIR, entry.name))
+    .map(entry => path.join(pluginsDir, entry.name))
 
   const map: Record<string, string> = {}
   for (const filePath of files) {
@@ -232,12 +235,14 @@ export function readExistingGeneratedOptionTypes(): Record<string, string> {
     ]
     for (const iface of interfaces) {
       const body = iface[1] ?? ''
-      const entryRegex = /\s{2}("([^"]+)"):\s/gmu
+      // Generated files are formatted with single quotes, and identifier-like
+      // rule names (e.g. `eqeqeq`) are emitted without quotes.
+      const entryRegex = /^ {2}(?:'([^']+)'|"([^"]+)"|([A-Za-z_$][\w$]*)):\s/gmu
       let match = entryRegex.exec(body)
 
       while (match) {
         const fullMatch = match[0]
-        const ruleName = match[2]
+        const ruleName = match[1] ?? match[2] ?? match[3]
         const typeStart = match.index + fullMatch.length
         const next = entryRegex.exec(body)
         const typeEnd = next ? next.index : body.length

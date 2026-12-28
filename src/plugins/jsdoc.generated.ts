@@ -35,14 +35,16 @@ export const JSDOC_RULE_NAMES = [
 export type JsdocRuleName = (typeof JSDOC_RULE_NAMES)[number]
 
 export interface JsdocRuleOptionsByName {
-  'jsdoc/check-access': unknown
+  'jsdoc/check-access': never
   'jsdoc/check-property-names': never
   'jsdoc/check-tag-names': {
     definedTags?: readonly string[]
     jsxTags?: boolean
     typed?: boolean
   }
-  'jsdoc/empty-tags': unknown
+  'jsdoc/empty-tags': {
+    tags?: readonly string[]
+  }
   'jsdoc/implements-on-classes': never
   'jsdoc/no-bad-blocks': unknown
   'jsdoc/no-blank-blocks': unknown
@@ -61,12 +63,12 @@ export interface JsdocRuleOptionsByName {
     checkRestProperty?: boolean
     checkTypesPattern?: string
   }
-  'jsdoc/require-param-description': unknown
-  'jsdoc/require-param-name': unknown
+  'jsdoc/require-param-description': never
+  'jsdoc/require-param-name': never
   'jsdoc/require-param-type': never
   'jsdoc/require-property': never
   'jsdoc/require-property-description': never
-  'jsdoc/require-property-name': unknown
+  'jsdoc/require-property-name': never
   'jsdoc/require-property-type': never
   'jsdoc/require-returns': {
     exemptedBy?: readonly string[]
@@ -80,7 +82,11 @@ export interface JsdocRuleOptionsByName {
   'jsdoc/require-template-description': unknown
   'jsdoc/require-throws-description': unknown
   'jsdoc/require-throws-type': unknown
-  'jsdoc/require-yields': unknown
+  'jsdoc/require-yields': {
+    exemptedBy?: readonly string[]
+    forceRequireYields?: boolean
+    withGeneratorTag?: boolean
+  }
   'jsdoc/require-yields-description': unknown
   'jsdoc/require-yields-type': unknown
 }

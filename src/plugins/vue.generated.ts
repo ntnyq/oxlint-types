@@ -56,28 +56,32 @@ export type VueRuleName = (typeof VUE_RULE_NAMES)[number]
 export interface VueRuleOptionsByName {
   'vue/component-definition-name-casing': unknown
   'vue/define-emits-declaration': 'type-based' | 'type-literal' | 'runtime'
-  'vue/define-props-declaration': unknown
-  'vue/define-props-destructuring': unknown
-  'vue/max-props': unknown
+  'vue/define-props-declaration': 'type-based' | 'runtime'
+  'vue/define-props-destructuring': {
+    destructure?: 'always' | 'never'
+  }
+  'vue/max-props': {
+    maxProps?: number
+  }
   'vue/next-tick-style': unknown
-  'vue/no-arrow-functions-in-watch': unknown
+  'vue/no-arrow-functions-in-watch': never
   'vue/no-async-in-computed-properties': unknown
   'vue/no-computed-properties-in-data': unknown
   'vue/no-deprecated-data-object-declaration': never
   'vue/no-deprecated-delete-set': never
   'vue/no-deprecated-destroyed-lifecycle': never
-  'vue/no-deprecated-events-api': unknown
+  'vue/no-deprecated-events-api': never
   'vue/no-deprecated-model-definition': {
     allowVue3Compat?: boolean
   }
   'vue/no-deprecated-props-default-this': unknown
   'vue/no-deprecated-vue-config-keycodes': never
   'vue/no-dupe-keys': unknown
-  'vue/no-export-in-script-setup': unknown
+  'vue/no-export-in-script-setup': never
   'vue/no-expose-after-await': unknown
   'vue/no-import-compiler-macros': never
-  'vue/no-lifecycle-after-await': unknown
-  'vue/no-multiple-slot-args': unknown
+  'vue/no-lifecycle-after-await': never
+  'vue/no-multiple-slot-args': never
   'vue/no-required-prop-with-default': never
   'vue/no-reserved-component-names': unknown
   'vue/no-reserved-keys': unknown
@@ -86,7 +90,7 @@ export interface VueRuleOptionsByName {
   'vue/no-side-effects-in-computed-properties': unknown
   'vue/no-this-in-before-route-enter': never
   'vue/no-watch-after-await': unknown
-  'vue/prefer-import-from-vue': unknown
+  'vue/prefer-import-from-vue': never
   'vue/prop-name-casing': unknown
   'vue/require-default-export': never
   'vue/require-default-prop': unknown

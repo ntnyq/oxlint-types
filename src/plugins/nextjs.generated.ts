@@ -29,25 +29,25 @@ export const NEXTJS_RULE_NAMES = [
 export type NextjsRuleName = (typeof NEXTJS_RULE_NAMES)[number]
 
 export interface NextjsRuleOptionsByName {
-  'nextjs/google-font-display': unknown
+  'nextjs/google-font-display': never
   'nextjs/google-font-preconnect': never
   'nextjs/inline-script-id': never
   'nextjs/next-script-for-ga': never
-  'nextjs/no-assign-module-variable': unknown
-  'nextjs/no-async-client-component': unknown
-  'nextjs/no-before-interactive-script-outside-document': unknown
-  'nextjs/no-css-tags': unknown
+  'nextjs/no-assign-module-variable': never
+  'nextjs/no-async-client-component': never
+  'nextjs/no-before-interactive-script-outside-document': never
+  'nextjs/no-css-tags': never
   'nextjs/no-document-import-in-page': never
   'nextjs/no-duplicate-head': never
   'nextjs/no-head-element': never
-  'nextjs/no-head-import-in-document': unknown
+  'nextjs/no-head-import-in-document': never
   'nextjs/no-html-link-for-pages': never
-  'nextjs/no-img-element': unknown
+  'nextjs/no-img-element': never
   'nextjs/no-page-custom-font': never
-  'nextjs/no-script-component-in-head': unknown
+  'nextjs/no-script-component-in-head': never
   'nextjs/no-styled-jsx-in-document': never
-  'nextjs/no-sync-scripts': unknown
+  'nextjs/no-sync-scripts': never
   'nextjs/no-title-in-document-head': never
   'nextjs/no-typos': never
-  'nextjs/no-unwanted-polyfillio': unknown
+  'nextjs/no-unwanted-polyfillio': never
 }
